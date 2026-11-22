@@ -13,7 +13,7 @@ def test_health_and_frontend() -> None:
 
 
 @pytest.mark.parametrize("path", [
-    "/", "/checker", "/audit", "/dashboard", "/cap", "/education", "/template",
+    "/", "/checker", "/audit", "/dashboard", "/cap",
 ])
 def test_frontend_page_routes_support_direct_navigation(path: str) -> None:
     response = client.get(path)
@@ -22,6 +22,12 @@ def test_frontend_page_routes_support_direct_navigation(path: str) -> None:
     assert 'aria-label="Main navigation"' in response.text
     assert f'href="{path}" data-app-link' in response.text
     assert "/static/js/navigation.js" in response.text
+
+
+@pytest.mark.parametrize("path", ["/education", "/template"])
+def test_removed_pages_are_not_available(path: str) -> None:
+    assert client.get(path).status_code == 404
+    assert f'href="{path}"' not in client.get("/").text
 
 
 @pytest.mark.parametrize("path,content_type", [
@@ -45,7 +51,7 @@ def test_rule_listing_and_lookup() -> None:
     assert rules[0]["cpt_code"] == "DEMO-001"
     rule = client.get("/rules/demo-001").json()
     assert client.get("/lcd/demo-001").json() == rule
-    assert rule["policy_id"] == "SYNTHETIC-DEMO-001"
+    assert rule["policy_id"] == "PRACTICE-DEMO-001"
     assert len(rule["required_elements"]) == 3
     assert client.get("/rules/DEMO-999").status_code == 404
     assert client.get("/lcd/DEMO-999").status_code == 404

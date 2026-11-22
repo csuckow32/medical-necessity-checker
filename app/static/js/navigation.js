@@ -1,11 +1,9 @@
 const appPages = {
-  "/": ["Welcome to the learning portal", "Practice checking HBOT and DEXA notes and reviewing the results."],
+  "/": ["Medical Necessity Checker", "An educational demo for practicing note review."],
   "/checker": ["Medical Necessity Checker", "Check a practice note or use the manual checklist."],
   "/audit": ["Audit Tool", "Add practice visits and create an audit report."],
   "/dashboard": ["Dashboard", "See your audit results and the progress you have entered for your plan."],
   "/cap": ["Corrective Action Plan", "Plan next steps and save or restore your work."],
-  "/education": ["Provider Education", "Learn about the app's practice HBOT and DEXA checklists."],
-  "/template": ["Documentation Template", "Create a practice HBOT or DEXA note and send it to the checker."],
 };
 
 function navigateApp(path, {replace = false, fromHistory = false, focus = true} = {}) {
@@ -21,7 +19,7 @@ function navigateApp(path, {replace = false, fromHistory = false, focus = true} 
     else link.removeAttribute("aria-current");
   });
   const [title, description] = appPages[path];
-  document.title = `${title} | Policy Learning Portal`;
+  document.title = `${title} | Educational Demo`;
   document.getElementById("page-title").textContent = title;
   document.getElementById("page-description").textContent = description;
   document.documentElement.classList.remove("pages-loading");

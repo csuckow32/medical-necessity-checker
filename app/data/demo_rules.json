@@ -1,6 +1,6 @@
 {
   "policy_name": "Practice rule — not a Medicare policy",
-  "policy_id": "SYNTHETIC-DEMO-001",
+  "policy_id": "PRACTICE-DEMO-001",
   "version": "1.0.0",
   "effective_date": "2026-01-01",
   "jurisdiction": "Demonstration only",

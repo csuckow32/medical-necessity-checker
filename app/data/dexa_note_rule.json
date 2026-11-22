@@ -1,9 +1,9 @@
 {
-  "policy_id": "SYNTHETIC-DEXA-001",
+  "policy_id": "PRACTICE-DEXA-001",
   "policy_name": "Practice DEXA osteoporosis checklist",
   "version": "1.0.0",
   "jurisdiction": "Made-up classroom example only",
-  "source": "Student-created example; not an official Medicare policy or coding guide",
+  "source": "Classroom example; not an official Medicare policy or coding guide",
   "procedure": "77080",
   "diagnoses": [{"code": "M81.0", "label": "Age-related osteoporosis without current pathological fracture"}],
   "limitations": [
@@ -11,7 +11,7 @@
     "The two-year wait is a fictional classroom rule, not verified Medicare guidance. The app does not check exceptions, exact dates, or medical necessity.",
     "The app looks for specific statements about the reason for the scan, risk factors, and interpretation. It does not independently check whether the details are sufficient, the scan results, or the diagnosis code."
   ],
-  "example_note": "SYNTHETIC CLASSROOM NOTE - NOT A REAL PATIENT\nCPT: 77080\nDiagnosis: M81.0 - Age-related osteoporosis without current pathological fracture\nDEXA indication: Documented\nOsteoporosis risk factors: Documented\nRisk factor details: Low BMI and family history (fictional)\nPrior testing: No DEXA in the past 2 years\nProvider interpretation: Documented\nInterpretation details: Fictional T-score -2.7 at lumbar spine\nProvider Signature: Dr. Example",
+  "example_note": "PRACTICE NOTE - NOT A REAL PATIENT\nCPT: 77080\nDiagnosis: M81.0 - Age-related osteoporosis without current pathological fracture\nDEXA indication: Documented\nOsteoporosis risk factors: Documented\nRisk factor details: Low BMI and family history (fictional)\nPrior testing: No DEXA in the past 2 years\nProvider interpretation: Documented\nInterpretation details: Fictional T-score -2.7 at lumbar spine\nProvider Signature: Dr. Example",
   "criteria": [
     {"id": "diagnosis", "label": "Supported osteoporosis diagnosis is in the note and confirmed", "kind": "diagnosis"},
     {"id": "indication", "label": "Reason for the bone density scan is documented", "kind": "pattern", "fields": ["DEXA indication", "Indication"], "positive": "documented[.]?", "negative": "(?:not documented|screening without risk factors|not applicable)[.]?"},

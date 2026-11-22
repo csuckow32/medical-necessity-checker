@@ -116,8 +116,8 @@ WARNINGS = [
     "These made-up checklists are not real Medicare policies and do not determine Medicare coverage.",
     "Signature text is not proof of identity or a verified, legally valid signature.",
     "The app checks only the supported labeled fields. Review missing, conflicting, or unrecognized "
-    "information yourself. The server does not save notes or send them to an outside AI service. "
-    "Audit notes stay in this tab until you refresh or close it.",
+    "information yourself. Notes are sent to the server for checking, but the application does "
+    "not save them on the server. Audit notes stay in this tab until you refresh or close it.",
 ]
 
 

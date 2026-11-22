@@ -136,16 +136,6 @@ capForm.addEventListener("input", () => {
   document.body.dataset.capEdited = "true";
   updateImprovement();
 });
-document.getElementById("cap-suggest").addEventListener("click", () => {
-  if (!capStart.reportValidity()) return;
-  const deadlines = document.querySelectorAll('#cap-actions [data-cap-key="deadline"]');
-  deadlines.forEach((input, index) => {
-    input.value = offsetDate(capStart.value, actionDefaults[index]?.[2] || 90);
-  });
-  document.body.dataset.capEdited = "true";
-  updateImprovement();
-});
-
 function auditInput() {
   return {
     auditor: document.getElementById("audit-auditor").value,
@@ -159,7 +149,7 @@ function downloadWorkspace(data) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: "application/json"}));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `synthetic-hbot-workspace-${localDate()}.json`;
+  link.download = `practice-workspace-${localDate()}.json`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -238,150 +228,6 @@ document.getElementById("import-workspace").addEventListener("click", () => {
   });
 });
 
-const hbotBuilderDefinitions = [
-  ["Provider", "text"], ["Diagnosis", "text"], ["Wound location", "text"],
-  ["Wound size", "text"], ["Signs of infection", "text"], ["Imaging results", "text"],
-  ["Wagner Classification", ["", "Grade 0", "Grade I", "Grade II", "Grade III", "Grade IV", "Grade V"]],
-  ["Offloading", "text"], ["Debridement", "text"], ["Dressings", "text"],
-  ["Antibiotics", "text"], ["NPWT", "text"], ["Standard therapy duration", "text"],
-  ["Standard wound therapy", ["", "Failed", "Improving", "Not tried"]],
-  ["Failed therapy narrative", "text"],
-  ["HBOT treatment plan", ["", "Documented", "Not recommended", "Not documented"]],
-  ["Planned sessions", "text"], ["Treatment frequency", "text"],
-  ["Physician supervision", ["", "Documented", "Not documented", "Not applicable"]],
-  ["Supervising physician", "text"], ["Session date and time", "text"],
-  ["Session ATA", "number"], ["Session duration (minutes)", "number"],
-  ["Complications", "text"],
-  ["Weekly wound reassessment", ["", "Documented", "Not documented", "Not performed"]],
-  ["Wound progress and plan adjustments", "text"],
-  ["Billing review", ["", "Verified", "Incorrect", "Not verified"]],
-  ["Electronically signed by", "text"], ["Signature date", "date"],
-];
-const dexaBuilderDefinitions = [
-  ["Provider", "text"], ["Diagnosis", "text"],
-  ["DEXA indication", ["", "Documented", "Not documented", "Screening without risk factors"]],
-  ["Indication details", "text"],
-  ["Osteoporosis risk factors", ["", "Documented", "Not documented", "No risk factors"]],
-  ["Risk factor details", "text"],
-  ["Prior Testing", ["", "No DEXA in the past 2 years", "Repeat DEXA too soon"]],
-  ["Provider interpretation", ["", "Documented", "Not documented", "Pending"]],
-  ["Interpretation details", "text"], ["Plan", "text"],
-  ["Provider Signature", "text"], ["Signature date", "date"],
-];
-const builderProcedure = document.getElementById("builder-procedure");
-const builderDrafts = new Map();
-const builderLayouts = {"99183": hbotBuilderDefinitions, "77080": dexaBuilderDefinitions};
-let displayedBuilderProcedure = "99183";
-
-function renderBuilder(procedure) {
-  const definitions = builderLayouts[procedure];
-  if (!definitions) throw new Error("No note template is available for this procedure.");
-  const container = document.getElementById("builder-fields");
-  container.replaceChildren();
-  const draft = builderDrafts.get(procedure) || {};
-  definitions.forEach(([title, type], index) => {
-    const label = document.createElement("label");
-    label.textContent = title;
-    const input = document.createElement(Array.isArray(type) ? "select" : "input");
-    input.dataset.noteField = title;
-    input.id = `builder-${index}`;
-    if (Array.isArray(type)) {
-      type.forEach((value) => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = value || "Not entered";
-        input.append(option);
-      });
-    } else {
-      input.type = type;
-      if (type === "text") input.maxLength = 500;
-      if (type === "number") {
-        input.min = "0.01";
-        input.max = title === "Session ATA" ? "99" : "999";
-        input.step = title === "Session ATA" ? "0.01" : "1";
-        if (title !== "Session ATA") input.min = "1";
-      }
-    }
-    input.autocomplete = "off";
-    input.value = draft[title] || "";
-    label.append(input);
-    container.append(label);
-  });
-}
-
-renderBuilder(displayedBuilderProcedure);
-notePoliciesReady.then((policies) => {
-  policies.forEach((policy) => {
-    if (!builderLayouts[policy.procedure]) return;
-    const option = document.createElement("option");
-    option.value = policy.procedure;
-    option.textContent = `${policy.procedure} - ${policy.policy_name}`;
-    builderProcedure.append(option);
-  });
-  builderProcedure.value = displayedBuilderProcedure;
-  builderProcedure.disabled = false;
-  document.getElementById("builder-submit").disabled = false;
-}).catch((error) => showError(document.getElementById("builder-error"), `Could not load the practice checklists: ${error.message}`));
-
-builderProcedure.addEventListener("change", () => {
-  builderDrafts.set(displayedBuilderProcedure, Object.fromEntries(
-    [...document.querySelectorAll("[data-note-field]")]
-      .map((input) => [input.dataset.noteField, input.value])));
-  displayedBuilderProcedure = builderProcedure.value;
-  renderBuilder(displayedBuilderProcedure);
-  document.getElementById("builder-message").textContent = "";
-  document.getElementById("builder-error").hidden = true;
-});
-
-document.getElementById("builder-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const fields = Object.fromEntries([...document.querySelectorAll("[data-note-field]")]
-    .map((input) => [input.dataset.noteField, input.value.trim()]));
-  const lines = ["SYNTHETIC CLASSROOM NOTE - NOT A REAL PATIENT", `CPT: ${builderProcedure.value}`];
-  for (const [key, value] of Object.entries(fields)) {
-    if (!value || key.startsWith("Session ATA") || key === "Session duration (minutes)") continue;
-    lines.push(`${key}: ${value}`);
-  }
-  if (fields["Session ATA"] && fields["Session duration (minutes)"]) {
-    lines.push(`Session details: ATA ${fields["Session ATA"]}; duration ${fields["Session duration (minutes)"]} minutes`);
-  }
-  const note = lines.join("\n");
-  const error = document.getElementById("builder-error");
-  error.hidden = true;
-  if (note.length > 20000) {
-    showError(error, "The note is over 20,000 characters. Shorten the text fields.");
-    return;
-  }
-  invalidateNote();
-  noteProcedure.value = builderProcedure.value;
-  noteInput.value = note;
-  document.getElementById("builder-message").textContent =
-    "Note sent to the checker. Review it, find the diagnosis, and confirm it to check the note.";
-  navigateApp("/checker");
-  noteInput.focus();
-});
-
-const slides = [
-  ["HBOT and DEXA notes: practice training", "These checklists are made up. The presenter is the reviewer named in the current audit. Check official sources before any real care or billing use."],
-  ["Why clear notes matter", "Clear notes make review easier. A practice score is not a coverage decision. A 95% target is a goal, not a prediction."],
-  ["What this app covers", "The app has two made-up examples: HBOT 99183 / E11.621 and DEXA 77080 / M81.0. NCD 20.29 is a national policy, not a local policy. The app does not fetch or verify real policies. A code alone does not determine whether a policy applies."],
-  ["Diabetic wound checklist", "Confirm the diagnosis written in the note. Review the Wagner grade and failed standard treatment. This practice checklist does not include every real coverage, treatment-duration, or coding rule."],
-  ["Different checklists", "The HBOT checklist looks for the grade, treatment, plan, supervision, session details, and other fields. DEXA looks for the reason for the scan, risk factors, prior tests, and interpretation. The DEXA two-year rule and weekly HBOT wound checks are not verified real requirements."],
-  ["Audit results and missing information", "Use information from each visit's note. MET, NOT MET, and REVIEW REQUIRED mean different things. Missing, conflicting, or unsupported information must not be treated as a pass."],
-  ["Practice note template", "Use the note builder without real patient information. Leave unknown facts blank. Never make up a grade, signature, treatment history, or other information just to improve a score."],
-  ["Who does what", "Providers review notes for accuracy. Compliance staff coordinate training and checks. Billing staff and managers review local processes. People enter task statuses and must follow up on them."],
-  ["Repeat the audit", "Check progress toward the goal after 90 days. Use comparable samples and policy versions before reporting improvement. Ask qualified reviewers about real coverage questions."],
-];
-slides.forEach(([title, text], index) => {
-  const article = document.createElement("article");
-  article.className = "education-slide";
-  const heading = document.createElement("h3");
-  heading.textContent = `${index + 1}. ${title}`;
-  const paragraph = document.createElement("p");
-  paragraph.textContent = text;
-  article.append(heading, paragraph);
-  document.getElementById("education-slides").append(article);
-});
 document.getElementById("print-cap").addEventListener("click", () => {
   if (capForm.reportValidity()) {
     const plan = readCap();
@@ -392,4 +238,3 @@ document.getElementById("print-cap").addEventListener("click", () => {
     printReport("cap");
   }
 });
-document.getElementById("print-education").addEventListener("click", () => printReport("education"));

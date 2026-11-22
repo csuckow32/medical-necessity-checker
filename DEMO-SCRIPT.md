@@ -1,4 +1,4 @@
-# Capstone presentation script
+# Educational demo presentation script
 
 ## Preparation
 
@@ -12,38 +12,33 @@ not authoritative CMS coverage rules or independent billing verification.
 
 ## 1. Introduction - Home
 
-"Hello, my name is Christina. My capstone is a Medical Necessity Checker and
-Compliance Audit Learning Portal built with FastAPI and a lightweight browser
-frontend. It demonstrates a rule-based documentation workflow using synthetic
-data. It does not make Medicare coverage or clinical decisions."
+"Hello, my name is Christina. This educational demo is a small practice tool for
+checking made-up provider notes against
+two example checklists. It does not make Medicare coverage or clinical decisions."
 
-Show the seven workflow links.
+Show the five workflow links.
 
 ## 2. Problem and scope
 
-"Documentation review involves checking source records against applicable
-requirements. My project explores how explicit checklists and evidence-linked
-results can make that process more consistent and easier to demonstrate.
-I implemented two fictional examples: diabetic-wound HBOT and osteoporosis DEXA."
+"Documentation review involves checking notes against a set of requirements.
+This project demonstrates that process with two made-up examples: HBOT for a
+diabetic wound and DEXA for osteoporosis."
 
 ## 3. Architecture
 
-"FastAPI validates requests and evaluates the teaching rules. HTML, shared CSS,
-and JavaScript provide seven URL-based views. These views use client-side
-navigation to retain work in memory. The app uses no external AI, browser storage,
-or database. A versioned JSON workspace can be exported to resume work."
+"The app uses Python and FastAPI to check notes against fixed rules. The pages use
+HTML, CSS, and JavaScript. Work stays in the current browser tab, and a file can
+be saved to continue later. There is no database or login."
 
 Optional: show the API documentation at `/docs` in a separate tab.
 
-"Both examples use the same engine. Their diagnosis mappings, evidence fields,
-patterns, grade thresholds, and checklists are validated JSON data. More policies
-using those operators can be added as data; more complex timing, jurisdiction,
-exception, or combined-policy requirements would need additional logic and tests.
-This is extensibility, not a claim to support every Medicare policy."
+"Both examples use the same basic checker. The practice rules are stored in JSON
+files. Supporting real policies would take more research, development, and expert
+review and is outside this project."
 
 ## 4. Live checker - explicit failure
 
-Open **Checker**, select **Load Grade II example**, then **Find diagnosis &
+Open **Checker**, choose **HBOT Grade II** from the demo dropdown, then **Find diagnosis &
 checklist**. Select the E11.621 candidate and choose **Confirm diagnosis &
 check note**.
 
@@ -55,12 +50,12 @@ text is detected, but the signature is not authenticated."
 
 Add this result as encounter `DEMO-FAIL`, service date `2026-08-01`.
 
-## 5. Live checker - a complete synthetic example
+## 5. Live checker - a complete practice example
 
 For demonstration only, replace the note with this separate fictional case:
 
 ```text
-SYNTHETIC CLASSROOM NOTE - NOT A REAL PATIENT
+PRACTICE NOTE - NOT A REAL PATIENT
 CPT: 99183
 Diagnosis: E11.621 - Type 2 diabetes mellitus with foot ulcer
 Wagner Classification: Grade III
@@ -76,14 +71,14 @@ Electronically signed by: Dr. Example, DPM
 Analyze, review the candidate, and confirm again. Add encounter `DEMO-PASS`,
 service date `2026-08-02`.
 
-"This separate synthetic case satisfies all nine teaching fields and produces
+"This separate made-up case satisfies all nine teaching fields and produces
 PASS. A real record must never be changed or fabricated just to obtain a pass.
 Missing or conflicting evidence instead requires review. Neither this result
 nor a billing-review attestation proves actual coverage or billing accuracy."
 
 ## 6. Second policy - DEXA
 
-Choose **Load DEXA pass example**, analyze, select M81.0, and confirm.
+Choose **DEXA pass** from the demo dropdown, analyze, select M81.0, and confirm.
 
 "The same evaluator now selects a different policy: DEXA 77080 / M81.0.
 Its checklist uses indication, risk factors, prior testing, interpretation, and
@@ -91,13 +86,13 @@ signature text instead of HBOT's wound-specific fields. The supplied explicit
 attestations pass this teaching rubric. They do not prove real coverage, and the
 two-year interval is a fictional rule."
 
-Add encounter `DEXA-PASS` dated `2026-08-03`. Choose **Load DEXA fail example**,
+Add encounter `DEXA-PASS` dated `2026-08-03`. Choose **DEXA fail** from the dropdown,
 analyze and confirm to show an explicitly unmet interval. Add encounter
 `DEXA-FAIL` dated `2026-08-04`.
 
 ## 7. Audit Tool
 
-Open **Audit Tool**. Enter `Christina - RN Compliance Specialist`, start
+Open **Audit Tool**. Enter `Example reviewer`, start
 `2026-07-01`, and end `2026-09-30`. Generate the report.
 
 "The backend re-evaluates all four source notes. This demonstration has two passes
@@ -133,33 +128,14 @@ Return briefly to Dashboard to show the updated progress, then return to CAP.
 Select **Save work to a file** and verify the file downloaded.
 
 "A report-only download contains results and excerpts. A resumable workspace
-also includes full synthetic source notes and the CAP, and is not encrypted.
+also includes full practice notes and the CAP, and is not encrypted.
 Import validates the inputs and recalculates results using the installed
 rubric. Invalid files leave the existing workspace intact."
 
 Optional: choose the exported file, confirm replacement, and import. Never
 demonstrate this with real patient information.
 
-## 11. Provider Education
-
-Open **Education** and show the nine classroom slides and print control.
-
-"The training explains the fictional rubric, evidence review, responsibilities,
-and limitations. NCD 20.29 is an NCD, not an LCD. This project does not fetch or
-verify current CMS policy, and it does not present the classroom weekly
-reassessment field as an authoritative CMS requirement."
-
-## 12. Documentation Template
-
-Open **Template**. Select HBOT or DEXA, enter a fictional diagnosis and a few known fields, then
-select **Send note to checker**.
-
-"The template formats a synthetic note and opens the Checker. No clinical facts
-are automatically selected. Blank fields remain absent, and I still need to
-review the note and confirm its diagnosis. The template is not a validated
-clinical documentation standard."
-
-## 13. Closing
+## 11. Closing
 
 "This project demonstrates structured evidence review, reproducible teaching
 rules, calculated audit reporting, and corrective action planning. Future

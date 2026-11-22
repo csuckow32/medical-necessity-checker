@@ -23,6 +23,9 @@ main {
 }
 
 .site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
@@ -79,9 +82,10 @@ a:focus-visible {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 1rem;
+  z-index: 11;
   padding: 0.6rem;
   background: white;
   transform: translateY(-150%);
@@ -106,6 +110,7 @@ p {
 h1 {
   color: #003366;
   margin-bottom: 0.6rem;
+  scroll-margin-top: 9rem;
   font-size: clamp(2rem, 5vw, 3.1rem);
   letter-spacing: -0.045em;
   line-height: 1.08;
@@ -475,21 +480,6 @@ textarea:focus-visible {
   margin: 1rem 0;
 }
 
-.builder-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 0 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.education-slide {
-  margin: 1rem 0;
-  padding: 1.5rem;
-  border: 1px solid #d8e2e5;
-  border-radius: 0.65rem;
-  background: #f4f8ff;
-}
-
 #cap-actions fieldset {
   break-inside: avoid;
 }
@@ -535,28 +525,11 @@ thead th {
   }
 
   body[data-print-report="cap"] main > section:not(#improvement-section),
-  body[data-print-report="education"] main > section:not(#education-section),
   body[data-print-report="note"] #improvement-section,
-  body[data-print-report="note"] #education-section,
   body[data-print-report="audit"] #improvement-section,
-  body[data-print-report="audit"] #education-section,
   body[data-print-report="manual"] #improvement-section,
-  body[data-print-report="manual"] #education-section,
-  #builder-section,
-  #improvement-section button,
-  #education-section button {
+  #improvement-section button {
     display: none;
-  }
-
-  .education-slide {
-    break-after: page;
-    border: 0;
-    min-height: 60vh;
-    font-size: 1.3rem;
-  }
-
-  .education-slide:last-child {
-    break-after: auto;
   }
 
   body {
@@ -564,7 +537,7 @@ thead th {
     background: white;
   }
 
-  header .eyebrow,
+  .site-eyebrow,
   #check-form,
   #manual-section,
   #note-section,

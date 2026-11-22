@@ -201,7 +201,7 @@ document.getElementById("download-audit").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `synthetic-policy-audit-${generatedAudit.report_date}.json`;
+  link.download = `practice-policy-audit-${generatedAudit.report_date}.json`;
   document.body.append(link);
   link.click();
   link.remove();

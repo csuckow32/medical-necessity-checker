@@ -6,13 +6,12 @@ const diagnosisReview = document.getElementById("diagnosis-review");
 const noteReport = document.getElementById("note-report");
 const confirmNote = document.getElementById("confirm-note");
 const analyzeNote = document.getElementById("analyze-note");
-const exampleNote = document.getElementById("example-note");
-const exampleDexa = document.getElementById("example-dexa");
-const exampleDexaFail = document.getElementById("example-dexa-fail");
-const noteExampleButtons = [exampleNote, exampleDexa, exampleDexaFail];
+const noteExample = document.getElementById("note-example");
+let noteExamplesAvailable = false;
 const notePoliciesReady = fetchJson("/note-policies");
 notePoliciesReady.then(() => {
-  noteExampleButtons.forEach((button) => { button.disabled = false; });
+  noteExamplesAvailable = true;
+  noteExample.disabled = false;
 }).catch((error) => showError(noteError, `Could not load the practice checklists: ${error.message}`));
 let noteRequestVersion = 0;
 let confirmedNoteForAudit = null;
@@ -33,8 +32,13 @@ function invalidateNote() {
   confirmNote.disabled = true;
 }
 
-noteInput.addEventListener("input", invalidateNote);
-noteProcedure.addEventListener("input", invalidateNote);
+function handleNoteEdit() {
+  noteExample.value = "";
+  invalidateNote();
+}
+
+noteInput.addEventListener("input", handleNoteEdit);
+noteProcedure.addEventListener("input", handleNoteEdit);
 
 function renderNote(data) {
   document.getElementById("note-report-procedure").textContent = data.procedure;
@@ -116,7 +120,7 @@ async function analyzeProviderNote(confirmedDiagnosis = null) {
   noteReport.hidden = true;
   analyzeNote.disabled = true;
   confirmNote.disabled = true;
-  noteExampleButtons.forEach((button) => { button.disabled = true; });
+  noteExample.disabled = true;
   noteInput.readOnly = true;
   noteProcedure.readOnly = true;
   document.querySelectorAll('input[name="note-diagnosis"]').forEach((radio) => {
@@ -144,7 +148,7 @@ async function analyzeProviderNote(confirmedDiagnosis = null) {
     if (version === noteRequestVersion) showError(noteError, error.message);
   } finally {
     analyzeNote.disabled = false;
-    noteExampleButtons.forEach((button) => { button.disabled = false; });
+    noteExample.disabled = !noteExamplesAvailable;
     noteInput.readOnly = false;
     noteProcedure.readOnly = false;
     document.querySelectorAll('input[name="note-diagnosis"]').forEach((radio) => {
@@ -177,12 +181,14 @@ async function loadNoteExample(procedure, fail = false) {
       ? policy.example_note.replace("No DEXA in the past 2 years", "Repeat DEXA too soon")
       : policy.example_note;
   } catch (error) {
+    noteExample.value = "";
     showError(noteError, error.message);
   }
 }
 
-exampleNote.addEventListener("click", () => loadNoteExample("99183"));
-exampleDexa.addEventListener("click", () => loadNoteExample("77080"));
-exampleDexaFail.addEventListener("click", () => loadNoteExample("77080", true));
+noteExample.addEventListener("change", () => {
+  const selected = noteExample.selectedOptions[0];
+  if (selected.value) loadNoteExample(selected.dataset.procedure, selected.dataset.fail === "true");
+});
 
 document.getElementById("print-note").addEventListener("click", () => printReport("note"));

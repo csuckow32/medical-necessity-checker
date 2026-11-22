@@ -14,7 +14,7 @@ from app.workspace import TeachingWorkspace
 STATIC_DIR = Path(__file__).parent / "static"
 
 app = FastAPI(
-    title="Medical Necessity Checker — Synthetic Demo",
+    title="Medical Necessity Checker — Practice Demo",
     description=(
         "Educational prototype using fictional rules only; not a Medicare coverage determination."
     ),
@@ -28,8 +28,6 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 @app.get("/audit", include_in_schema=False)
 @app.get("/dashboard", include_in_schema=False)
 @app.get("/cap", include_in_schema=False)
-@app.get("/education", include_in_schema=False)
-@app.get("/template", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 

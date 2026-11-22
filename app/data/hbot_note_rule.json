@@ -1,16 +1,16 @@
 {
-  "policy_id": "SYNTHETIC-HBOT-001",
+  "policy_id": "PRACTICE-HBOT-001",
   "policy_name": "Practice HBOT checklist",
   "version": "2.0.0",
   "jurisdiction": "Made-up classroom example only",
-  "source": "Student-created example; not an official Medicare policy or coding guide",
+  "source": "Classroom example; not an official Medicare policy or coding guide",
   "procedure": "99183",
   "diagnoses": [{"code": "E11.621", "label": "Type 2 diabetes mellitus with foot ulcer"}],
   "limitations": [
     "This simplified wound checklist is not NCD 20.29 or a real local Medicare policy. It leaves out some real requirements for standard care and treatment length.",
     "Weekly wound checks are a classroom rule, not a verified Medicare requirement. The app does not independently check session values or billing statements."
   ],
-  "example_note": "SYNTHETIC CLASSROOM NOTE - NOT A REAL PATIENT\nCPT: 99183\nDiagnosis: E11.621 - Type 2 diabetes mellitus with foot ulcer\nWagner Classification: Grade II\nStandard wound therapy: Failed\nHBOT treatment plan: Not recommended\nPhysician supervision: Not applicable - HBOT not initiated\nSession details: Not applicable\nWeekly wound reassessment: Not documented\nBilling review: Not supported\nElectronically signed by: Dr. Example, DPM",
+  "example_note": "PRACTICE NOTE - NOT A REAL PATIENT\nCPT: 99183\nDiagnosis: E11.621 - Type 2 diabetes mellitus with foot ulcer\nWagner Classification: Grade II\nStandard wound therapy: Failed\nHBOT treatment plan: Not recommended\nPhysician supervision: Not applicable - HBOT not initiated\nSession details: Not applicable\nWeekly wound reassessment: Not documented\nBilling review: Not supported\nElectronically signed by: Dr. Example, DPM",
   "criteria": [
     {"id": "diagnosis", "label": "Supported diagnosis is in the note and confirmed", "kind": "diagnosis"},
     {"id": "wagner", "label": "Wagner grade III or higher", "kind": "grade", "fields": ["Wagner Classification", "Wagner Grade"], "minimum_grade": 3},

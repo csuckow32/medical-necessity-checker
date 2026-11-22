@@ -1,20 +1,28 @@
-# Medical Necessity Checker — Capstone Demo
+# Medical Necessity Checker — Educational Demo
 
-A compact FastAPI application demonstrating synthetic policy-rule lookup, a documentation checklist, and a printable, audit-style result. All policies are fictional. The original manual demo uses fictional codes; the HBOT and DEXA note workflows use real code labels strictly for classroom examples.
+This educational demo is a practice tool for
+reviewing made-up provider notes. It checks a few labeled fields against two
+fictional examples: HBOT and DEXA. The examples use real code labels for
+learning, but the checklists are not real coverage policies.
 
-> **Important:** This is an educational prototype, not a CMS product or a Medicare coverage determination. No policy is an authoritative LCD/NCD. Do not use it to make billing, coverage, clinical, or payment decisions. Use synthetic data only; do not submit PHI.
+> **Important:** This is an educational prototype, not a CMS product or a Medicare coverage determination. No policy is an authoritative LCD/NCD. Do not use it to make billing, coverage, clinical, or payment decisions. Use made-up data only; do not submit real patient information.
 
-## Included
+## Project scope
 
-- FastAPI endpoints for checking a synthetic procedure/diagnosis pair, listing rules, and viewing an individual rule.
-- A JSON rule file with provenance fields and explicit covered and non-covered synthetic diagnosis identifiers.
-- Deterministic checklist comparison and four distinct outcomes: `PASS`, `CONDITIONAL_PASS`, `FAIL`, and `REVIEW_REQUIRED`.
-- A responsive browser form with loading/error states, a checklist, policy provenance, and a printable result view.
-- API tests for covered, incomplete, explicitly non-covered, unknown, and unsupported cases.
-- Paste a synthetic provider note, extract explicit diagnoses locally, confirm a diagnosis, and evaluate a fictional HBOT LCD/NCD-style checklist with quoted evidence.
-- A shared data-driven note engine evaluates fictional HBOT (`99183` / `E11.621`) and DEXA (`77080` / `M81.0`) policies through the same API, builder workflow, mixed audit, dashboard, and workspace restore.
+The project is intended as a limited classroom demonstration, not a finished
+healthcare product. Its main features are:
 
-There is no external AI integration. The explanatory text is generated deterministically from the rule result.
+- Check a made-up note using one of two practice checklists.
+- Confirm the diagnosis found in the note and review the checklist results.
+- Add practice visits to an audit, view the results, and make an improvement plan.
+- Print a report or save and restore practice work in a file.
+
+The app uses fixed rules and only recognizes certain labeled fields. It does not
+understand every note, connect to patient records, or verify coverage, signatures,
+or billing. There is no login or database, and saved files are not encrypted.
+It uses Python with FastAPI for the server and HTML, CSS, and JavaScript for the
+pages. Keeping the examples and rules limited makes the demo easier to test
+and explain.
 
 ## Installation and local deployment
 
@@ -41,8 +49,8 @@ Run the tests:
 
 ## User guide
 
-1. Open **Checker**. Select **Load DEXA pass example** or **Load Grade II example**,
-   then select **Find diagnosis & checklist**.
+1. Open **Checker**. Choose **DEXA pass** or **HBOT Grade II** from **Choose a demo note**,
+   or paste a made-up note. Then select **Find diagnosis & checklist**.
 2. Compare the diagnosis shown with the practice note, select it, and choose
    **Confirm diagnosis & check note**. Read the result and the information found in
    the note. The examples and results are for teaching, not real coverage decisions.
@@ -53,9 +61,6 @@ Run the tests:
    To keep work for later, choose **Save work to a file** on CAP after generating an
    audit. To restore it, select that file, confirm replacement, and choose
    **Check and restore saved work**.
-5. To build a practice note instead of using an example, open **Template**, fill in
-   known fields, and choose **Send note to checker**. Blank fields stay blank.
-
 Work is held in the current browser tab. Save it before refreshing or closing the
 tab. A report-only download cannot restore work; saved work files contain full
 practice notes and are not encrypted. Never enter real patient information.
@@ -65,15 +70,13 @@ select all three checklist items.
 
 ### Page navigation
 
-The portal has seven focused URL views: Home (`/`), Checker (`/checker`), Audit Tool
-(`/audit`), Dashboard (`/dashboard`), CAP (`/cap`), Education (`/education`), and Template
-(`/template`). Shared navigation highlights the active view; browser Back/Forward and
+The portal has five focused URL views: Home (`/`), Checker (`/checker`), Audit Tool
+(`/audit`), Dashboard (`/dashboard`), and CAP (`/cap`). Shared navigation highlights the active view; browser Back/Forward and
 direct links work. FastAPI serves the shared application shell for each known URL.
 
 This uses lightweight client-side routing, not separate full HTML reloads or a new
 framework. Only the selected workflow is shown. Moving through in-app links preserves
-the notes, encounter sample, and CAP in memory without local/session storage. The
-template sends its generated note directly to the Checker. Dashboard rates and CAP
+the notes, encounter sample, and CAP in memory without local/session storage. Dashboard rates and CAP
 summaries update when the current audit or plan changes.
 
 Refreshing or opening a link in a new tab starts a fresh workspace; export a resumable
@@ -85,7 +88,7 @@ controls remain scoped to the selected report or document.
 The application uses FastAPI and Pydantic for its API and validation, with HTML,
 CSS, and JavaScript for the browser interface. JSON files under `app/data/` hold
 the fictional rules. The backend evaluates supported labeled note fields and
-recalculates audit results; it does not call an external AI service. There is no
+recalculates audit results using those rules. There is no
 database, login, browser-storage persistence, or production hosting configuration.
 Exported workspace files are separate, unencrypted files that contain full notes.
 
@@ -98,16 +101,16 @@ do not hard-code a backend port.
 ### Presentation
 
 See [the presentation demo script](DEMO-SCRIPT.md) for a repeatable walkthrough,
-including separate synthetic pass/fail notes, the expected four-encounter 50%
+including separate practice pass/fail notes, the expected four-encounter 50%
 audit, CAP planning, and save/restore limitations. It intentionally does not
 claim real CMS validation, independent billing checks, or measured trends.
 
 ## API documentation
 
 - `GET /health` or `GET /status` — process health check.
-- `GET /rules` — supported synthetic rule summaries.
-- `GET /rules/{cpt}` or `GET /lcd/{cpt}` — one synthetic rule and its checklist identifiers.
-- `POST /check` — evaluate a synthetic procedure, diagnosis, and list of documentation checklist identifiers.
+- `GET /rules` — supported practice rule summaries.
+- `GET /rules/{cpt}` or `GET /lcd/{cpt}` — one practice rule and its checklist identifiers.
+- `POST /check` — evaluate a made-up procedure, diagnosis, and list of documentation checklist identifiers.
 - `POST /notes/analyze` — extract explicit diagnoses and evaluate a matching HBOT or DEXA teaching checklist. Send `note` and `procedure`; resend with `confirmed_diagnosis` after reviewing candidates. Confirmation is checked against the current note. Unsupported combinations return `REVIEW_REQUIRED`, not non-coverage.
 - `GET /note-policies` — list validated HBOT/DEXA note policies, evidence operators, examples, and limitations. This is separate from the legacy fictional-code `/rules` and `/check` manual demo.
 - `POST /audits/report` — re-evaluate confirmed source-note encounters and calculate a stateless audit report. Accepts auditor, period start/end, and 1–100 unique encounters with ID, service date, note, procedure, and confirmed diagnosis. Scores cannot be supplied by the client.
@@ -123,7 +126,7 @@ Example request:
 }
 ```
 
-The API deliberately does not interpret unknown diagnoses as non-covered. An unsupported procedure or diagnosis returns `REVIEW_REQUIRED`; only an explicit synthetic non-covered entry returns `FAIL`. A checked documentation item is a user attestation and does not verify the contents or adequacy of source records.
+The API deliberately does not interpret unknown diagnoses as non-covered. An unsupported procedure or diagnosis returns `REVIEW_REQUIRED`; only an explicit practice non-covered entry returns `FAIL`. A checked documentation item is a user attestation and does not verify the contents or adequacy of source records.
 
 The form and API only accept fictional demonstration data. Do not enter real patient information or use the results for billing, coverage, clinical, or payment decisions.
 
@@ -147,19 +150,21 @@ The form and API only accept fictional demonstration data. Do not enter real pat
   file, confirm replacement, and check the displayed validation message. The app
   rejects invalid files without replacing current work.
 
-This is a local educational prototype. No public deployment, repository URL, or
-support contact is specified in this project. For a classroom issue, share the error
-and steps to reproduce it with the project maintainer; do not include patient data.
+This is an educational prototype. The project repository is
+<https://github.com/csuckow32/medical-necessity-checker>. No public deployment or
+support contact is specified. For a classroom issue, share the error and steps to
+reproduce it with the project maintainer; do not include patient data.
 
 ## Signed-note HBOT demonstration
 
-1. Open the form and choose **Load Grade II example**, or paste a fictional note.
+1. Open the form and choose **HBOT Grade II** from the demo dropdown, or paste a fictional note.
 2. Select **Find diagnosis & checklist**. The preview is `REVIEW_REQUIRED` until a diagnosis is confirmed.
 3. Review the extracted diagnosis and its evidence, select it, and choose **Confirm diagnosis & check note**.
 4. Inspect each criterion and its quoted evidence. The Grade II example returns a teaching `FAIL`. For a teaching `PASS`, change the grade to III, HBOT plan and supervision to `Documented`, session details to `ATA 2.0; duration 90 minutes`, weekly wound reassessment to `Documented`, and billing review to `Verified`.
-5. Print the report. Notes and diagnoses are not persisted by the application, placed in browser storage, or sent to external AI services.
+5. Print the report. Notes are sent to the server for checking. The application does not
+   save notes or diagnoses on the server or in browser storage.
 
-The local extractor intentionally supports a limited set of explicit, one-line fields:
+The checker supports a limited set of clearly labeled, one-line fields:
 
 ```text
 CPT: 99183
@@ -184,12 +189,12 @@ The JSON teaching checklist is in `app/data/hbot_note_rule.json`. It deliberatel
 
 ## DEXA teaching example
 
-In Checker, choose **Load DEXA pass example** or **Load DEXA fail example**, analyze,
-then confirm M81.0. In Template, select procedure 77080 to build a DEXA note.
+In Checker, choose **DEXA pass** or **DEXA fail** from the demo dropdown, analyze,
+then confirm M81.0.
 The following explicit labeled example passes the **fictional** rubric:
 
 ```text
-SYNTHETIC CLASSROOM NOTE - NOT A REAL PATIENT
+PRACTICE NOTE - NOT A REAL PATIENT
 CPT: 77080
 Diagnosis: M81.0 - Age-related osteoporosis without current pathological fracture
 DEXA indication: Documented
@@ -243,14 +248,12 @@ Rubric v2.0.0 adds three criteria to note evaluation, so previously complete v1 
 
 Missing, contradictory, or unrecognized values require review. The existing six criteria remain required. Qualifying diagnosis is the supported indication for this fictional rubric; there is no separate assertion that a real LCD/NCD lists it as covered.
 
-Use **Print audit report** or **Download report JSON** to retain findings. Printing isolates the audit and includes encounter evidence. Downloaded report JSON includes the rubric version, metadata, category counts, findings, and quoted evidence, but not full source notes. Use the separate **Save work to a file** feature described below to resume work. There is no database or browser-storage persistence: the sample and source notes live only in this tab's memory, and are sent to the local backend when generating a report. Refresh/close loses unsaved work; the browser is asked to warn before leaving. Changing metadata or sample rows invalidates the prior report. Use synthetic notes only.
+Use **Print audit report** or **Download report JSON** to retain findings. Printing isolates the audit and includes encounter evidence. Downloaded report JSON includes the rubric version, metadata, category counts, findings, and quoted evidence, but not full source notes. Use the separate **Save work to a file** feature described below to resume work. There is no database or browser-storage persistence: the sample and source notes live only in this tab's memory, and are sent to the server when generating a report. Refresh/close loses unsaved work; the browser is asked to warn before leaving. Changing metadata or sample rows invalidates the prior report. Use made-up notes only.
 
-## Improvement planning and education
+## Improvement planning
 
-- **Synthetic note builder:** choose HBOT or DEXA in Template, enter available facts, then select **Send note to checker**. Switching templates preserves each draft in memory without leaking fields between policies. No patient name/DOB is requested, no clinical fact is preselected, and blanks remain absent. Diagnosis review and confirmation are still required. Session ATA/duration are formatted into the exact supported labeled field only when both are present. Narrative fields are preserved as context, not automatically interpreted as satisfied evidence. Builder drafts themselves are not included in workspace exports; copy the note, analyze it, and add it as an encounter to retain it.
-- **CAP dashboard:** generate an audit to show the current calculated baseline and up to three categories with the most unmet/unresolved rows. Set a start date and target (default 95%). The goal date is exactly start +90 calendar days, not an approximate week/month. No trend or risk level is fabricated. Each action has an editable owner, deadline, and status; every initial status is **Not started**. Suggested deadlines can be explicitly reset from the start date; changing the date alone does not overwrite deadlines. Task completion is user-reported, not a measured compliance outcome.
-- **Education slides:** nine printable classroom-training slides explain the rubric, limits, documentation, roles, and re-audit. These intentionally do not present the supplied list of covered conditions or weekly-reassessment rule as verified CMS guidance. Print controls isolate the requested CAP, slide deck, note report, or audit.
-- **Resumable workspace:** after generating a current audit and completing the CAP fields, select **Save work to a file**. The versioned JSON contains full synthetic source notes, encounter IDs/dates, auditor/period, and CAP target/actions/statuses. It is not encrypted. Unlike report-only JSON, this file can restore work. Select it, confirm replacement, and choose **Check and restore saved work**. The backend validates the format, bounds, unique encounters, dates, status values, and current source-note confirmations, then recalculates the audit. The browser replaces existing work only after validation and re-analysis succeed. Invalid imports leave existing work intact. Files are limited to 10 MB in the UI. A report-only export is not a workspace and is rejected.
+- **CAP dashboard:** generate an audit to show the current calculated baseline and up to three categories with the most unmet/unresolved rows. Set a start date and target (default 95%). The goal date is exactly start +90 calendar days, not an approximate week/month. No trend or risk level is fabricated. Each action has an editable owner, deadline, and status; every initial status is **Not started**. Changing the start date does not change action deadlines. Task completion is user-reported, not a measured compliance outcome.
+- **Resumable workspace:** after generating a current audit and completing the CAP fields, select **Save work to a file**. The versioned JSON contains full practice notes, encounter IDs/dates, auditor/period, and CAP target/actions/statuses. It is not encrypted. Unlike report-only JSON, this file can restore work. Select it, confirm replacement, and choose **Check and restore saved work**. The backend validates the format, bounds, unique encounters, dates, status values, and current source-note confirmations, then recalculates the audit. The browser replaces existing work only after validation and re-analysis succeed. Invalid imports leave existing work intact. Files are limited to 10 MB in the UI. A report-only export is not a workspace and is rejected.
 
 No imported percentage is trusted. Restored results use the currently installed rubric, so they may differ after a rule update; exports are not a historical policy-version replay. CAP goals and deadlines are planning choices, not promises or real pre-billing enforcement. There is no automatic EMR integration, claims hold, task notification, provider authentication, or scheduled re-audit execution.
 
@@ -279,8 +282,7 @@ To add a policy using these operators:
 3. Add pass, fail, missing/conflicting evidence, diagnosis-extraction, and mixed-audit
    tests. Confirm the exact denominator and evidence shape.
 4. The catalog, checker, audit, dashboard, and restore pipeline use the policy data.
-   A new structured template layout or dedicated example button still needs a small
-   frontend addition; arbitrary procedures do not silently inherit a DEXA template.
+   A dedicated example button still needs a frontend addition.
 
 This demonstrates extensibility for supported rule shapes, **not** the ability to
 handle all LCDs/NCDs unchanged. New timing/exception logic, multiple applicable

@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
-PASS_NOTE = """SYNTHETIC CLASSROOM NOTE
+PASS_NOTE = """PRACTICE NOTE
 CPT: 99183
 Diagnosis: E11.621 - Type 2 diabetes mellitus with foot ulcer
 Wagner Classification: Grade III
@@ -38,7 +38,7 @@ def test_analysis_requires_confirmation_and_includes_evidence() -> None:
     data = analyze(confirmed_diagnosis=None)
     assert data["overall_result"] == "REVIEW_REQUIRED"
     assert data["diagnoses"][0]["code"] == "E11.621"
-    assert data["policy"]["policy_id"] == "SYNTHETIC-HBOT-001"
+    assert data["policy"]["policy_id"] == "PRACTICE-HBOT-001"
     assert criterion(data, "diagnosis")["status"] == "REVIEW_REQUIRED"
     assert criterion(data, "wagner")["evidence"] == ["Grade III"]
 

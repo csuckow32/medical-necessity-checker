@@ -3,23 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Medical Necessity Checker — Synthetic Demo</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Medical Necessity Checker — Practice Demo</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=sticky-nav">
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to page content</a>
     <main>
+      <p class="eyebrow site-eyebrow">Educational demo</p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" data-app-link>Home</a>
+        <a href="/checker" data-app-link>Checker</a>
+        <a href="/audit" data-app-link>Audit Tool</a>
+        <a href="/dashboard" data-app-link>Dashboard</a>
+        <a href="/cap" data-app-link>CAP</a>
+      </nav>
       <header>
-        <p class="eyebrow">Policy Learning Portal</p>
-        <nav class="site-nav" aria-label="Main navigation">
-          <a href="/" data-app-link>Home</a>
-          <a href="/checker" data-app-link>Checker</a>
-          <a href="/audit" data-app-link>Audit Tool</a>
-          <a href="/dashboard" data-app-link>Dashboard</a>
-          <a href="/cap" data-app-link>CAP</a>
-          <a href="/education" data-app-link>Education</a>
-          <a href="/template" data-app-link>Template</a>
-        </nav>
         <h1 id="page-title" tabindex="-1">Medical Necessity Checker</h1>
         <p class="intro" id="page-description">Practice reviewing a note with a checklist.</p>
         <p class="notice"><strong>For learning only.</strong> All rules are made up. The HBOT (hyperbaric oxygen therapy)
@@ -30,34 +28,19 @@
       <noscript><p class="notice">Enable JavaScript to navigate the tools. No notes are saved automatically.</p></noscript>
 
       <section class="card" id="home-section" data-page="/" aria-labelledby="home-title">
-        <h2 id="home-title">Choose a tool</h2>
-        <p>Start with a made-up note. Review it, create a practice audit, and make a plan for what to improve.</p>
+        <h2 id="home-title">About this project</h2>
+        <p>This educational demo is a small practice tool for reviewing
+          made-up provider notes. It uses two example checklists, not real coverage rules.</p>
+        <p>Choose a tool to check a note, review practice visits, or make a plan for improvement.</p>
         <div class="home-grid">
           <a class="tool-link" href="/checker" data-app-link><strong>Medical Necessity Checker</strong><span>Check a note and confirm its diagnosis.</span></a>
           <a class="tool-link" href="/audit" data-app-link><strong>Audit Tool</strong><span>Review several visits and print a report.</span></a>
           <a class="tool-link" href="/dashboard" data-app-link><strong>Dashboard</strong><span>See audit results and progress on your plan.</span></a>
           <a class="tool-link" href="/cap" data-app-link><strong>Corrective Action Plan</strong><span>Assign tasks, set deadlines, and save your work.</span></a>
-          <a class="tool-link" href="/education" data-app-link><strong>Provider Education</strong><span>Read and print nine training slides.</span></a>
-          <a class="tool-link" href="/template" data-app-link><strong>Documentation Template</strong><span>Create a practice HBOT or DEXA note.</span></a>
         </div>
         <p class="notice">Your work stays in this tab while you move between pages, but it is not saved automatically.
           Refreshing or closing the tab clears it, and a new tab starts fresh.
           Save and restore your work from the <a href="/cap" data-app-link>corrective action plan (CAP) page</a>.</p>
-      </section>
-
-      <section class="card" id="builder-section" data-page="/template" aria-labelledby="builder-title">
-        <p class="eyebrow">Practice note template</p>
-        <h2 id="builder-title">HBOT / DEXA note builder</h2>
-        <p>Do not enter patient names or dates of birth. This practice template is not Medicare guidance.
-          Leave a field blank if you do not have the information; the app will not fill it in for you.</p>
-        <form id="builder-form">
-          <label for="builder-procedure">Practice procedure</label>
-          <select id="builder-procedure" required disabled></select>
-          <div id="builder-fields" class="builder-grid"></div>
-          <button type="submit" id="builder-submit" disabled>Send note to checker</button>
-          <p class="error" id="builder-error" role="alert" hidden></p>
-          <p id="builder-message" role="status"></p>
-        </form>
       </section>
 
       <section class="card" id="note-section" data-page="/checker" aria-labelledby="note-title">
@@ -66,10 +49,11 @@
             <p class="eyebrow">Check a note</p>
             <h2 id="note-title">Check a provider note</h2>
           </div>
-          <span class="demo-tag">Checked locally</span>
+          <span class="demo-tag">Practice rules</span>
         </div>
         <p>Paste a made-up signed note. Check the diagnosis the app finds, then review it against
-          the matching practice checklist. The app does not verify signatures.</p>
+          the matching practice checklist. The app sends the note to the server for checking and
+          does not verify signatures.</p>
         <form id="note-form">
           <label for="note-procedure">Procedure code to check</label>
           <input id="note-procedure" value="99183" maxlength="20" required autocomplete="off">
@@ -79,23 +63,17 @@
           <textarea id="provider-note" rows="13" maxlength="20000" required
             spellcheck="false" autocomplete="off"
             placeholder="Paste fictional note text. Do not include real patient information."></textarea>
-          <p class="hint">For HBOT, use these exact field names: Diagnosis, Wagner Classification, Standard wound therapy,
-            HBOT treatment plan, Physician supervision, Electronically signed by, Session details,
-            Weekly wound reassessment, and Billing review.
-            The app cannot interpret all other wording; review it yourself.</p>
-          <p class="hint">More HBOT field examples: <code>Session details: ATA 2.0; duration 90 minutes</code>,
-            <code>Weekly wound reassessment: Documented</code>, <code>Billing review: Verified</code>.
-            These are practice checks. The app does not verify treatment or billing records.</p>
-          <p class="hint">DEXA fields: <code>DEXA indication: Documented</code>,
-            <code>Osteoporosis risk factors: Documented</code>,
-            <code>Prior Testing: No DEXA in the past 2 years</code>,
-            <code>Provider interpretation: Documented</code>, and <code>Provider Signature</code>.
-            The two-year rule is made up; it is not verified Medicare guidance.</p>
+          <p class="hint">For demo use only, choose a sample below. Or write a made-up provider note and paste it above.
+            Do not use real patient information. The checker recognizes specific labeled fields.</p>
+          <label for="note-example">Choose a demo note (optional)</label>
+          <select id="note-example" disabled>
+            <option value="">Select a demo note</option>
+            <option value="hbot" data-procedure="99183">HBOT Grade II</option>
+            <option value="dexa-pass" data-procedure="77080">DEXA pass</option>
+            <option value="dexa-fail" data-procedure="77080" data-fail="true">DEXA fail</option>
+          </select>
           <div class="note-actions">
             <button type="submit" id="analyze-note">Find diagnosis &amp; checklist</button>
-            <button type="button" class="secondary-button" id="example-note" disabled>Load Grade II example</button>
-            <button type="button" class="secondary-button" id="example-dexa" disabled>Load DEXA pass example</button>
-            <button type="button" class="secondary-button" id="example-dexa-fail" disabled>Load DEXA fail example</button>
           </div>
           <p class="error" id="note-error" role="alert" hidden></p>
         </form>
@@ -144,7 +122,7 @@
           Download a report to keep the results. The report includes note excerpts, not full notes.</p>
         <form id="audit-form" class="audit-controls">
           <label for="audit-auditor">Person reviewing the notes</label>
-          <input id="audit-auditor" required maxlength="100" placeholder="Christina - RN Compliance Specialist">
+          <input id="audit-auditor" required maxlength="100" placeholder="Example reviewer">
           <div class="report-grid">
             <div><label for="audit-start">Audit period start</label><input id="audit-start" type="date" required></div>
             <div><label for="audit-end">Audit period end</label><input id="audit-end" type="date" required></div>
@@ -193,7 +171,7 @@
 
       <section class="card" id="dashboard-section" data-page="/dashboard" aria-labelledby="dashboard-title">
         <h2 id="dashboard-title">Your audit results</h2>
-        <p id="cap-baseline" aria-live="polite">Generate a current audit to see the baseline.</p>
+        <p id="cap-baseline" aria-live="polite">Create an audit to see the current results.</p>
         <h3>Top items needing attention</h3>
         <ul id="cap-deficiencies"></ul>
         <h3>Results by checklist item</h3>
@@ -221,11 +199,6 @@
           <label for="cap-target">Overall practice pass-rate goal (%)</label>
           <input id="cap-target" type="number" min="0" max="100" step="0.01" value="95" required>
           <p id="cap-goal"></p>
-          <p>Suggested deadlines after the start date: education in 14 days; templates in 30 days;
-            pre-billing review in 45 days; weekly checks through day 30; dashboard review in 30 days;
-            and another audit in 90 days. You can edit each deadline. Changing the start date does not
-            change the deadlines unless you select the button below.</p>
-          <button type="button" id="cap-suggest">Set suggested deadlines from start date</button>
           <div id="cap-actions"></div>
           <p>Example HBOT goals, not results: 100% for Wagner grade and supervision; at least 95%
             for failed-therapy documentation. Use your audit findings to plan actions.
@@ -247,16 +220,6 @@
           and keep downloaded files secure.</p>
         <p id="workspace-message" role="status"></p>
         <p id="workspace-error" class="error" role="alert" hidden></p>
-      </section>
-
-      <section class="card" id="education-section" data-page="/education" aria-labelledby="education-title">
-        <div class="section-heading">
-          <h2 id="education-title">Provider education: classroom HBOT and DEXA documentation</h2>
-          <button type="button" id="print-education">Print education slides</button>
-        </div>
-        <p class="notice">Training for this app's made-up checklists only. These slides are not official
-          coverage or coding guidance and do not replace a review of current Medicare policies.</p>
-        <div id="education-slides"></div>
       </section>
 
       <section class="card" id="manual-section" data-page="/checker" aria-labelledby="form-title">
@@ -319,7 +282,7 @@
               <div><dt>Diagnosis</dt><dd id="report-diagnosis"></dd></div>
               <div><dt>Policy</dt><dd id="policy"></dd></div>
               <div><dt>Effective date</dt><dd id="effective-date"></dd></div>
-              <div><dt>Jurisdiction</dt><dd id="jurisdiction"></dd></div>
+              <div><dt>Where the rule applies</dt><dd id="jurisdiction"></dd></div>
             </dl>
           </div>
           <div>
@@ -338,10 +301,10 @@
       </section>
       <p id="startup-error" class="error" role="alert" hidden></p>
     </main>
-    <script src="/static/js/navigation.js" defer></script>
+    <script src="/static/js/navigation.js?v=educational-demo" defer></script>
     <script src="/static/js/app.js" defer></script>
-    <script src="/static/js/notes.js" defer></script>
-    <script src="/static/js/audit.js" defer></script>
-    <script src="/static/js/improvement.js" defer></script>
+    <script src="/static/js/notes.js?v=demo-dropdown" defer></script>
+    <script src="/static/js/audit.js?v=practice" defer></script>
+    <script src="/static/js/improvement.js?v=practice" defer></script>
   </body>
 </html>
