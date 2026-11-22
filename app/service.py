@@ -9,8 +9,8 @@ from app.models import (
 )
 
 DISCLAIMER = (
-    "For learning only. This result uses made-up rules. It does not determine Medicare coverage "
-    "and must not be used for billing or care decisions."
+    "For learning only. This result uses made-up rules. It does not decide Medicare coverage "
+    "or guide care or billing."
 )
 
 
@@ -27,8 +27,8 @@ def evaluate(request: CheckRequest, rule: Rule | None) -> CheckResponse:
             missing_elements=[],
             policy=None,
             explanation=(
-                f"There is no practice rule for procedure {request.cpt}. "
-                "The result is unknown; this does not mean the service is not covered."
+                f"The demo has no rule for procedure {request.cpt}. "
+                "Check the code. No match does not mean the service is not covered."
             ),
             disclaimer=DISCLAIMER,
         )
@@ -51,16 +51,15 @@ def evaluate(request: CheckRequest, rule: Rule | None) -> CheckResponse:
         result = OverallResult.FAIL
         risk = RiskLevel.HIGH
         explanation = (
-            f"The made-up rule for {request.cpt} lists diagnosis {request.icd10} as not covered. "
-            "This result is for practice only."
+            f"The example rule does not include diagnosis {request.icd10}. This is only a practice result."
         )
     elif request.icd10 not in rule.covered_dx:
         coverage = CoverageStatus.UNKNOWN
         result = OverallResult.REVIEW_REQUIRED
         risk = RiskLevel.UNDETERMINED
         explanation = (
-            f"The practice rule for {request.cpt} does not list diagnosis {request.icd10}. "
-            "The result is unknown; this does not mean the service is not covered."
+            f"The example rule does not list diagnosis {request.icd10}. "
+            "Check the code. No match does not mean the service is not covered."
         )
     else:
         coverage = CoverageStatus.COVERED
@@ -69,15 +68,14 @@ def evaluate(request: CheckRequest, rule: Rule | None) -> CheckResponse:
             risk = RiskLevel.MODERATE if len(missing) <= 2 else RiskLevel.HIGH
             missing_labels = ", ".join(element.label for element in missing)
             explanation = (
-                f"The diagnosis is included in the practice rule for {request.cpt}, "
-                f"but some checklist items were not marked. Missing: {missing_labels}."
+                f"The example rule includes this diagnosis, but some checklist items were not checked. "
+                f"Missing: {missing_labels}."
             )
         else:
             result = OverallResult.PASS
             risk = RiskLevel.LOW
             explanation = (
-                f"The diagnosis is included in the practice rule for {request.cpt}, "
-                "and you marked all checklist items as present."
+                "The example rule includes this diagnosis, and you checked every checklist item."
             )
 
     return CheckResponse(

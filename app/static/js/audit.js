@@ -93,44 +93,46 @@ function createAuditTable(id, headers, rows) {
 
 function renderAudit(data) {
   document.getElementById("audit-metadata").textContent =
-    `Reviewer: ${data.auditor}. Dates: ${data.period_start} to ${data.period_end}. ` +
-    `Report date: ${data.report_date}. Checklists: ` +
-    `${data.rubrics.map((policy) => `${policy.policy_id} v${policy.version}`).join(", ") || "None matched"}.`;
+    `Reviewer: ${data.auditor}. Visit dates: ${data.period_start} to ${data.period_end}. ` +
+    `Report made: ${data.report_date}. Checklists used: ` +
+    `${data.rubrics.map((policy) => `${policy.policy_name}, version ${policy.version}`).join("; ") || "None matched"}.`;
   document.getElementById("audit-summary").textContent = data.executive_summary;
   createAuditTable("audit-matrix",
-    ["Visit", "Visit date", "Checklist", ...data.criteria.map((item) => `${item.policy_id}: ${item.label}`), "Overall"],
+    ["Visit", "Visit date", "Documentation checklist", ...data.criteria.map((item) => item.label), "Overall"],
     data.rows.map((row) => [
-      row.encounter_id, row.service_date, row.analysis.policy?.policy_id || "UNMATCHED",
+      row.encounter_id, row.service_date, row.analysis.policy?.policy_name || "No match",
       ...data.criteria.map((criterion) => {
-        if (!row.analysis.policy) return "UNMATCHED";
-        if (row.analysis.policy.policy_id !== criterion.policy_id) return "N/A";
-        return row.analysis.checklist.find((item) => item.id === criterion.id)
-          .status.replaceAll("_", " ");
+        if (!row.analysis.policy) return "No match";
+        if (row.analysis.policy.policy_id !== criterion.policy_id) return "Different checklist";
+        const status = row.analysis.checklist.find((item) => item.id === criterion.id).status;
+        return status === "REVIEW_REQUIRED" ? "Needs review" : status.replaceAll("_", " ");
       }),
-      row.analysis.overall_result.replaceAll("_", " "),
+      row.analysis.overall_result === "REVIEW_REQUIRED"
+        ? "Needs review"
+        : row.analysis.overall_result.replaceAll("_", " "),
     ]));
   createAuditTable("audit-rates",
-    ["Checklist / Item", "Met", "Not met", "Needs review", "Matching visits", "Met rate"],
+    ["Checklist item", "Met", "Not met", "Need review", "Visits checked", "Percent met"],
     data.criteria.map((item) => [
-      `${item.policy_id}: ${item.label}`, item.met, item.not_met, item.review_required, item.denominator, `${item.rate}%`,
+      item.label, item.met, item.not_met, item.review_required, item.denominator, `${item.rate}%`,
     ]));
   const findings = document.getElementById("audit-findings");
   findings.replaceChildren();
   data.findings.forEach((finding) => {
     const item = document.createElement("li");
-    item.textContent = `${finding.policy_id} / ${finding.label}: Not met: ${finding.not_met_encounters.join(", ") || "none"}; ` +
-      `Needs review: ${finding.review_encounters.join(", ") || "none"}. ${finding.recommendation}`;
+    item.textContent = `${finding.label}. Not met in: ${finding.not_met_encounters.join(", ") || "none"}. ` +
+      `Need review in: ${finding.review_encounters.join(", ") || "none"}. ${finding.recommendation}`;
     findings.append(item);
   });
   if (data.unmatched_count) {
     const item = document.createElement("li");
-    item.textContent = `${data.unmatched_count} visit(s) have no matching practice checklist. ` +
-      "Review the procedure and diagnosis; these visits still count in the overall rate.";
+    item.textContent = `${data.unmatched_count} visit(s) did not match a checklist. ` +
+      "Check the procedure and diagnosis. These visits still count in the total.";
     findings.append(item);
   }
   if (!data.findings.length && !data.unmatched_count) {
     const item = document.createElement("li");
-    item.textContent = "No items failed or need review in these visits. This does not prove Medicare compliance.";
+    item.textContent = "No checklist items need attention in these visits. This does not tell you whether Medicare will cover a service.";
     findings.append(item);
   }
   const evidence = document.getElementById("audit-evidence");
@@ -143,8 +145,11 @@ function renderAudit(data) {
     evidence.append(heading, explanation);
     row.analysis.checklist.forEach((criterion) => {
       const line = document.createElement("p");
-      line.textContent = `${criterion.label}: ${criterion.status}. Found in note: ` +
-        `${criterion.evidence.join(" / ") || "No supported information"}. ${criterion.explanation}`;
+      const status = criterion.status === "REVIEW_REQUIRED"
+        ? "Needs review"
+        : criterion.status.replaceAll("_", " ");
+      line.textContent = `${criterion.label}: ${status}. Found in note: ` +
+        `${criterion.evidence.join(" / ") || "No matching information"}. ${criterion.explanation}`;
       evidence.append(line);
     });
   });

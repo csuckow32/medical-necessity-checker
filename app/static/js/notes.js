@@ -12,7 +12,7 @@ const notePoliciesReady = fetchJson("/note-policies");
 notePoliciesReady.then(() => {
   noteExamplesAvailable = true;
   noteExample.disabled = false;
-}).catch((error) => showError(noteError, `Could not load the practice checklists: ${error.message}`));
+}).catch((error) => showError(noteError, `Could not load the example checklists: ${error.message}`));
 let noteRequestVersion = 0;
 let confirmedNoteForAudit = null;
 
@@ -47,9 +47,8 @@ function renderNote(data) {
   setBadge("note-overall", data.overall_result);
   document.getElementById("note-explanation").textContent = data.explanation;
   document.getElementById("note-policy").textContent = data.policy
-    ? `${data.policy.policy_name} (${data.policy.policy_id}, v${data.policy.version}). ` +
-      `${data.policy.jurisdiction}. Source: ${data.policy.source}.`
-    : "No matching practice checklist.";
+    ? `${data.policy.policy_name}. ${data.policy.jurisdiction}. ${data.policy.source}.`
+    : "No matching documentation checklist.";
   const list = document.getElementById("note-checklist");
   list.replaceChildren();
   data.checklist.forEach((criterion) => {
@@ -58,7 +57,9 @@ function renderNote(data) {
     title.textContent = criterion.label;
     const status = document.createElement("span");
     status.className = `status-badge status-${criterion.status.toLowerCase().replaceAll("_", "-")}`;
-    status.textContent = criterion.status.replaceAll("_", " ");
+    status.textContent = criterion.status === "REVIEW_REQUIRED"
+      ? "Needs review"
+      : criterion.status.replaceAll("_", " ");
     const explanation = document.createElement("p");
     explanation.textContent = criterion.explanation;
     item.append(title, " ", status, explanation);
@@ -70,7 +71,7 @@ function renderNote(data) {
     if (!criterion.evidence.length) {
       const absent = document.createElement("p");
       absent.className = "hint";
-      absent.textContent = "No supported information found in the note.";
+      absent.textContent = "No matching information found in the note.";
       item.append(absent);
     }
     list.append(item);
@@ -107,7 +108,7 @@ function renderDiagnoses(data) {
   });
   if (!data.diagnoses.length) {
     const message = document.createElement("p");
-    message.textContent = "No diagnosis found. Add a Diagnosis: line to the note and check it again.";
+    message.textContent = "No diagnosis found. Add a line that starts with “Diagnosis:” and check again.";
     list.append(message);
   }
   diagnosisReview.hidden = false;

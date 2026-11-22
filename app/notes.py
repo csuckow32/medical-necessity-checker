@@ -112,12 +112,12 @@ DIAGNOSIS_LABELS = {
 }
 WARNINGS = [
     "Use made-up notes only. Do not enter real patient information.",
-    "The app looks for specific text; it does not diagnose patients or assign codes. Confirm each code it finds.",
-    "These made-up checklists are not real Medicare policies and do not determine Medicare coverage.",
-    "Signature text is not proof of identity or a verified, legally valid signature.",
-    "The app checks only the supported labeled fields. Review missing, conflicting, or unrecognized "
-    "information yourself. Notes are sent to the server for checking, but the application does "
-    "not save them on the server. Audit notes stay in this tab until you refresh or close it.",
+    "The app looks for codes or names in the note. It does not diagnose anyone. Check each code it finds.",
+    "These checklists are examples only. They are not Medicare rules and do not decide coverage.",
+    "The app can see a name in the signature field, but it does not check who signed the note. "
+    "A name is not proof of a signature.",
+    "The app checks only certain labeled fields. It may miss information. Notes are sent to the server "
+    "for checking but are not saved there. Audit notes stay in this tab until you refresh or close it.",
 ]
 
 
@@ -187,7 +187,7 @@ def extract_diagnoses(note: str) -> list[DiagnosisCandidate]:
         DiagnosisCandidate(
             code=code,
             label=DIAGNOSIS_LABELS.get(
-                code, "Diagnosis code with no matching practice label; review the code yourself"
+                code, "This code is not in the demo. Check it yourself."
             ),
             evidence=evidence,
         )
@@ -226,9 +226,9 @@ def evaluate_criterion(
             assert criterion.minimum_grade is not None
             status = "MET" if number >= criterion.minimum_grade else "NOT_MET"
     explanations = {
-        "MET": "The note contains information that matches this practice item.",
-        "NOT_MET": "The information in the note does not meet this practice item.",
-        "REVIEW_REQUIRED": "Information is missing, conflicting, or not recognized. Check the note.",
+        "MET": "The note has information for this checklist item.",
+        "NOT_MET": "The note does not have the information needed for this item.",
+        "REVIEW_REQUIRED": "Information is missing, unclear, or does not match. Check the note.",
     }
     return CriterionResult(
         id=criterion.id, label=criterion.label, status=status, evidence=evidence,
@@ -246,7 +246,7 @@ def evaluate_note(request: NoteRequest) -> NoteResponse:
     selected = request.confirmed_diagnosis
     if selected and selected not in candidates:
         raise NoteConfirmationError(
-            "Confirm a diagnosis found in this note. Check the note again after editing it."
+            "Choose a diagnosis found in this note. If you edit the note, check it again."
         )
     conflict = any(value != request.procedure for value in field_values(request.note, ["CPT"]))
     matches = [
@@ -260,10 +260,10 @@ def evaluate_note(request: NoteRequest) -> NoteResponse:
             procedure=request.procedure, diagnoses=diagnoses, confirmed_diagnosis=selected,
             policy=None, checklist=[], overall_result=OverallResult.REVIEW_REQUIRED,
             explanation=(
-                "The selected procedure conflicts with the CPT code in the note. Check the procedure."
+                "The procedure code in the note conflicts with your selection. Check both codes."
                 if conflict else
-                "No single practice checklist matches this procedure and the diagnosis in the note. "
-                "Confirm a supported diagnosis. No match does not mean the service is not covered."
+                "No checklist matches this procedure and diagnosis. Check both. "
+                "No match does not mean the service is not covered."
             ), warnings=WARNINGS,
         )
     policy, code = matches[0]
@@ -275,12 +275,11 @@ def evaluate_note(request: NoteRequest) -> NoteResponse:
         elif all(item.status == "MET" for item in checklist):
             result = OverallResult.PASS
     explanations = {
-        OverallResult.PASS: "All practice checklist items match fields in the note. "
-        "This does not determine coverage or verify a signature.",
-        OverallResult.FAIL: "At least one practice checklist item was not met. "
-        "Review each item; this does not mean Medicare will not cover the service.",
-        OverallResult.REVIEW_REQUIRED: "Confirm the diagnosis and check any missing or unclear information. "
-        "The app cannot give a final practice result yet.",
+        OverallResult.PASS: "The note has information for every checklist item. "
+        "This does not decide coverage or verify a signature.",
+        OverallResult.FAIL: "The note is missing at least one checklist item. "
+        "This does not mean Medicare will not cover the service.",
+        OverallResult.REVIEW_REQUIRED: "Choose the diagnosis and check any missing or unclear information.",
     }
     return NoteResponse(
         procedure=request.procedure, diagnoses=diagnoses, confirmed_diagnosis=selected,

@@ -35,15 +35,15 @@ class AuditRequest(BaseModel):
     @model_validator(mode="after")
     def validate_sample(self) -> "AuditRequest":
         if self.period_end < self.period_start:
-            raise ValueError("Audit period end must not precede its start.")
+            raise ValueError("The last visit date must be on or after the first visit date.")
         identifiers = [item.encounter_id.upper() for item in self.encounters]
         if len(set(identifiers)) != len(identifiers):
-            raise ValueError("Encounter identifiers must be unique (case-insensitive).")
+            raise ValueError("Each visit needs a different name or ID.")
         if any(
             not self.period_start <= item.service_date <= self.period_end
             for item in self.encounters
         ):
-            raise ValueError("Every service date must fall within the audit period.")
+            raise ValueError("Each visit date must be between the first and last visit dates.")
         return self
 
 
@@ -150,9 +150,8 @@ def build_audit_report(request: AuditRequest) -> AuditReport:
                     not_met_encounters=unmet,
                     review_encounters=unresolved,
                     recommendation=(
-                        "Review the note excerpts for these visits. Address missing or conflicting "
-                        "information and check the notes again. For a real audit, check the "
-                        "official policy and coding rules before taking action."
+                        "Check the note quotes for these visits. Fix missing or unclear information, "
+                        "then check the notes again. For real decisions, check the official rules."
                     ),
                 ))
     return AuditReport(
@@ -170,25 +169,25 @@ def build_audit_report(request: AuditRequest) -> AuditReport:
         compliance_rate=rate,
         risk_level="NOT_ASSESSED",
         executive_summary=(
-            f"The app checked {total} practice {'visit' if total == 1 else 'visits'} using "
-            f"{len(rubrics)} matching {'checklist' if len(rubrics) == 1 else 'checklists'}: "
-            f"{passes} passed, {failures} failed, and {reviews} need review. "
-            f"The practice pass rate is {passes}/{total} x 100 = {rate:.2f}%. "
+            f"The app checked {total} practice {'visit' if total == 1 else 'visits'} with "
+            f"{len(rubrics)} matching {'checklist' if len(rubrics) == 1 else 'checklists'}. "
+            f"{passes} passed, {failures} did not pass, and {reviews} need review. "
+            f"{passes} of {total} visits passed ({rate:.2f}%). "
             + (
-                f"{unmatched} {'visit has' if unmatched == 1 else 'visits have'} no matching "
-                "checklist; review the procedure and diagnosis. " if unmatched else
-                "Every visit matched a practice checklist. "
+                f"{unmatched} {'visit did' if unmatched == 1 else 'visits did'} not match a "
+                "checklist; check the procedure and diagnosis. " if unmatched else
+                "Every visit matched a checklist. "
             )
-            + "This does not measure Medicare compliance. The app does not rate risk or predict improvement."
+            + "This does not show whether Medicare rules are met. The app does not rate risk or predict future results."
         ),
         criteria=criteria,
         findings=findings,
         rows=rows,
         warnings=[
             *WARNINGS,
-            "The overall rate includes every visit, even those without a matching checklist. "
-            "Each checklist item rate uses only visits matched to that checklist. Items from "
-            "other checklists are N/A. UNMATCHED does not mean coverage was denied.",
+            "The total includes every visit, even those without a matching checklist. "
+            "Each checklist item's percentage uses only visits matched to that checklist. "
+            "A visit that does not match a checklist is not a coverage denial.",
             *[limitation for policy in rubrics for limitation in policy.limitations],
         ],
     )

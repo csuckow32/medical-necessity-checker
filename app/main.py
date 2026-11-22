@@ -14,9 +14,9 @@ from app.workspace import TeachingWorkspace
 STATIC_DIR = Path(__file__).parent / "static"
 
 app = FastAPI(
-    title="Medical Necessity Checker — Practice Demo",
+    title="Medical Necessity Checker",
     description=(
-        "Educational prototype using fictional rules only; not a Medicare coverage determination."
+        "Capstone demo for checking made-up notes against example checklists."
     ),
     version="0.1.0",
 )
@@ -58,7 +58,7 @@ def list_rules() -> list[RuleSummary]:
 def get_rule(cpt: str) -> Rule:
     rule = RULES.get(cpt.strip().upper())
     if rule is None:
-        raise HTTPException(status_code=404, detail="No demonstration rule found for procedure code.")
+        raise HTTPException(status_code=404, detail="No example checklist found for this procedure.")
     return rule
 
 

@@ -5,12 +5,12 @@ const workspaceError = document.getElementById("workspace-error");
 const workspaceMessage = document.getElementById("workspace-message");
 let workspaceBusy = false;
 const actionDefaults = [
-  ["Train providers and review policy sources", "Compliance specialist", 14],
-  ["Update the note template", "Wound-care providers and clinic manager", 30],
-  ["Plan how to review notes before billing", "Billing department", 45],
-  ["Check a few notes each week for the first 30 days", "Compliance specialist", 30],
+  ["Show staff how to use the checklist", "Team lead", 14],
+  ["Make the note form easier to use", "Clinic manager", 30],
+  ["Plan a note check before billing", "Billing team", 45],
+  ["Check a few notes each week for the first month", "Team lead", 30],
   ["Review the dashboard each month", "Clinic manager", 30],
-  ["Repeat the audit and review results", "Compliance specialist", 90],
+  ["Run another audit and compare results", "Team lead", 90],
 ];
 
 function localDate() {
@@ -76,11 +76,11 @@ function readCap() {
 function updateImprovement() {
   const baseline = document.getElementById("cap-baseline");
   baseline.textContent = generatedAudit
-    ? `Current audit: ${generatedAudit.compliance_rate}% passed (${generatedAudit.pass_count} of ${generatedAudit.sample_size} visits). ` +
+    ? `Current pass rate: ${generatedAudit.compliance_rate}% (${generatedAudit.pass_count} of ${generatedAudit.sample_size} visits). ` +
       `Dates: ${generatedAudit.period_start} to ${generatedAudit.period_end}. ` +
-      `Distance from goal: ${Math.max(0, Number(capTarget.value) - generatedAudit.compliance_rate).toFixed(2)} percentage points. ` +
-      `Improvement and risk have not been measured.`
-    : "Create an audit to see the current results. Old results are cleared when the visits change.";
+      `The pass rate is ${Math.max(0, Number(capTarget.value) - generatedAudit.compliance_rate).toFixed(2)} points below your goal. ` +
+      "The app does not measure risk or predict future results."
+    : "Make an audit to see results. Results clear when you change the visits.";
   const list = document.getElementById("cap-deficiencies");
   list.replaceChildren();
   if (generatedAudit) {
@@ -89,40 +89,39 @@ function updateImprovement() {
       .sort((a, b) => (b.not_met + b.review_required) - (a.not_met + a.review_required))
       .slice(0, 3).forEach((criterion) => {
         const item = document.createElement("li");
-        item.textContent = `${criterion.policy_id} / ${criterion.label}: ${criterion.not_met} not met; ` +
-          `${criterion.review_required} need review; ${criterion.rate}% met (${criterion.denominator} matching visits).`;
+        item.textContent = `${criterion.label}: ${criterion.not_met} not met; ` +
+          `${criterion.review_required} need review; ${criterion.rate}% met (${criterion.denominator} visits checked).`;
         list.append(item);
       });
   }
   const actions = readCap().actions;
   const completed = actions.filter((action) => action.status === "Completed").length;
   document.getElementById("cap-audit-summary").textContent = generatedAudit
-    ? `Current audit: ${generatedAudit.compliance_rate}% passed; ` +
-      `${generatedAudit.sample_size} ${generatedAudit.sample_size === 1 ? "visit" : "visits"}, ` +
-      `${generatedAudit.period_start} to ${generatedAudit.period_end}.`
-    : "Create an audit to connect this plan to your results.";
+    ? `Audit result: ${generatedAudit.pass_count} of ${generatedAudit.sample_size} visits passed ` +
+      `(${generatedAudit.compliance_rate}%). Dates: ${generatedAudit.period_start} to ${generatedAudit.period_end}.`
+    : "Make an audit first to see which items need attention.";
   const empty = document.getElementById("dashboard-empty");
   empty.hidden = !!generatedAudit;
   document.getElementById("dashboard-rates").hidden = !generatedAudit;
   if (generatedAudit) {
-    createAuditTable("dashboard-rates", ["Checklist / Item", "Met", "Not met", "Needs review", "Matching visits", "Met rate"],
+    createAuditTable("dashboard-rates", ["Documentation checklist item", "Met", "Not met", "Need review", "Visits checked", "Percent met"],
       generatedAudit.criteria.map((item) => [
-        `${item.policy_id}: ${item.label}`, item.met, item.not_met, item.review_required,
+        item.label, item.met, item.not_met, item.review_required,
         item.denominator, `${item.rate}%`,
       ]));
   }
   if (generatedAudit?.unmatched_count) {
     const item = document.createElement("li");
-    item.textContent = `${generatedAudit.unmatched_count} visit(s) did not match a practice checklist; review the procedure and diagnosis.`;
+    item.textContent = `${generatedAudit.unmatched_count} visit(s) did not match a checklist. Check the procedure and diagnosis.`;
     list.prepend(item);
   }
   document.getElementById("dashboard-progress").textContent =
-    `${completed} of ${actions.length} actions marked complete by you. ` +
-    `Target: ${capTarget.value}%. ` +
-    (capStart.value && capStart.validity.valid ? `Goal date for another audit: ${offsetDate(capStart.value, 90)} (90 days).` : "Set a plan start date.");
+    `${completed} of ${actions.length} tasks marked done. ` +
+    `Goal: ${capTarget.value}%. ` +
+    (capStart.value && capStart.validity.valid ? `Run another audit by ${offsetDate(capStart.value, 90)} (90 days).` : "Set a plan start date.");
   document.getElementById("cap-goal").textContent = capStart.value && capStart.validity.valid
-    ? `Goal: ${capTarget.value}% by ${offsetDate(capStart.value, 90)} (90 days). ` +
-      `${completed} of ${actions.length} actions marked complete by you.`
+    ? `Goal: ${capTarget.value}% of visits pass by ${offsetDate(capStart.value, 90)}. ` +
+      `${completed} of ${actions.length} tasks marked done.`
     : "Set a start date to calculate the 90-day goal date.";
 }
 
@@ -188,7 +187,7 @@ capForm.addEventListener("submit", (event) => {
       method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload),
     });
     downloadWorkspace(validated);
-    workspaceMessage.textContent = "Save requested. Check your downloads for the file; it contains full practice notes.";
+    workspaceMessage.textContent = "Saved. Check your downloads folder. The file includes full practice notes.";
   });
 });
 
@@ -224,7 +223,7 @@ document.getElementById("import-workspace").addEventListener("click", () => {
     noteReport.hidden = true;
     diagnosisReview.hidden = true;
     document.getElementById("import-confirm").checked = false;
-    workspaceMessage.textContent = "Work restored. The audit was calculated again from the saved notes.";
+    workspaceMessage.textContent = "Work restored. The app checked the saved notes again.";
   });
 });
 

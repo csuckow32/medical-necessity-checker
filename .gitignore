@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 .coverage
+/Project.code-workspace
+/DEMO-SCRIPT.md
+/PORTFOLIO-SUBMISSION.md
+/Test Plan and Deployment Checkpoint.xlsx
+/test.pdf

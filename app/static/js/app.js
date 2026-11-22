@@ -56,8 +56,8 @@ function renderResult(data) {
   document.getElementById("report-cpt").textContent = data.cpt;
   document.getElementById("report-diagnosis").textContent = data.icd10;
   document.getElementById("policy").textContent = data.policy
-    ? `${data.policy.policy_name} (${data.policy.policy_id}, v${data.policy.version})`
-    : "No matching practice rule";
+    ? data.policy.policy_name
+    : "No matching documentation checklist";
   document.getElementById("effective-date").textContent = data.policy?.effective_date || "Not applicable";
   document.getElementById("jurisdiction").textContent = data.policy?.jurisdiction || "Not applicable";
   document.getElementById("explanation").textContent = data.explanation;
@@ -70,7 +70,20 @@ function renderResult(data) {
 
 function setBadge(id, value) {
   const badge = document.getElementById(id);
-  badge.textContent = value.replaceAll("_", " ");
+  const labels = {
+    COVERED: "Matches documentation checklist",
+    NOT_COVERED: "Not on documentation checklist",
+    UNKNOWN: "Unknown",
+    PASS: "Pass",
+    CONDITIONAL_PASS: "Some items to check",
+    FAIL: "Fail",
+    REVIEW_REQUIRED: "Needs review",
+    LOW: "Low",
+    MODERATE: "Medium",
+    HIGH: "High",
+    UNDETERMINED: "Not checked",
+  };
+  badge.textContent = labels[value] || value.replaceAll("_", " ");
   badge.className = `status-badge status-${value.toLowerCase().replaceAll("_", "-")}`;
 }
 
@@ -94,7 +107,7 @@ function renderElements(id, elements, emptyMessage) {
 async function initialize() {
   const rules = await fetchJson("/rules");
   if (rules.length === 0) {
-    throw new Error("No practice rules are available.");
+    throw new Error("No documentation checklists are available.");
   }
   procedureSelect.replaceChildren();
   rules.forEach((rule) => {
@@ -114,7 +127,7 @@ procedureSelect.addEventListener("change", () => {
   formError.hidden = true;
   diagnosisInput.value = "";
   const loadingMessage = document.createElement("p");
-  loadingMessage.textContent = "Loading practice rule...";
+  loadingMessage.textContent = "Loading documentation checklist...";
   checklist.replaceChildren(loadingMessage);
   formControls.forEach((control) => {
     control.disabled = true;

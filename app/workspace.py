@@ -25,7 +25,7 @@ class CorrectivePlan(BaseModel):
     @model_validator(mode="after")
     def validate_deadlines(self) -> "CorrectivePlan":
         if any(item.deadline < self.start_date for item in self.actions):
-            raise ValueError("Action deadlines must not precede the CAP start date.")
+            raise ValueError("Task deadlines cannot be before the plan start date.")
         return self
 
 
