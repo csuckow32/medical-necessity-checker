@@ -2,24 +2,24 @@
   "policy_id": "PRACTICE-HBOT-001",
   "policy_name": "HBOT documentation checklist",
   "version": "2.0.0",
-  "jurisdiction": "Made-up example only",
+  "jurisdiction": "Simulated example only",
   "source": "Not an official Medicare rule or coding guide",
   "procedure": "99183",
   "diagnoses": [{"code": "E11.621", "label": "Type 2 diabetes mellitus with foot ulcer"}],
   "limitations": [
-    "This wound checklist is made up. It is not a Medicare rule and leaves out real care and treatment requirements.",
-    "Weekly wound checks are made up, not a Medicare rule. The app does not check treatment details or bills."
+    "This simulated wound checklist is not an official CMS coverage policy and omits real care and treatment requirements.",
+    "Weekly wound checks are a simulated criterion, not a Medicare rule. The app does not evaluate treatment details or bills."
   ],
   "example_note": "PRACTICE NOTE - NOT A REAL PATIENT\nCPT: 99183\nDiagnosis: E11.621 - Type 2 diabetes mellitus with foot ulcer\nWagner Classification: Grade II\nStandard wound therapy: Failed\nHBOT treatment plan: Not recommended\nPhysician supervision: Not applicable - HBOT not initiated\nSession details: Not applicable\nWeekly wound reassessment: Not documented\nBilling review: Not supported\nElectronically signed by: Dr. Example, DPM",
   "criteria": [
-    {"id": "diagnosis", "label": "The diagnosis is in the note and confirmed", "kind": "diagnosis"},
+    {"id": "diagnosis", "label": "Diagnosis found in note and confirmed by user", "kind": "diagnosis"},
     {"id": "wagner", "label": "Wound is Grade III or higher (Wagner scale)", "kind": "grade", "fields": ["Wagner Classification", "Wagner Grade"], "minimum_grade": 3},
     {"id": "therapy", "label": "Note says usual wound treatment did not work", "kind": "pattern", "fields": ["Standard wound therapy"], "positive": "(?:failed|not improved despite standard wound care)[.]?", "negative": "(?:not failed|not tried|improving|not applicable)[.]?"},
-    {"id": "plan", "label": "HBOT treatment plan is written down", "kind": "pattern", "fields": ["HBOT treatment plan"], "positive": "(?:documented|planned|recommended)[.]?", "negative": "(?:not documented|not recommended|not initiated|not applicable)[.]?"},
-    {"id": "supervision", "label": "Doctor supervision is written down", "kind": "pattern", "fields": ["Physician supervision"], "positive": "(?:documented|confirmed)[.]?", "negative": "(?:not documented|not applicable|not planned)(?:\\s*[-\\u2014]\\s*HBOT not initiated)?[.]?"},
-    {"id": "signature", "label": "A provider name is present (not verified)", "kind": "pattern", "fields": ["Electronically signed by", "Signed by"], "positive": "(?!.*\\b(?:unsigned|pending|not|no|none|n/a)\\b)[A-Z][A-Z .,'-]{2,100}", "negative": "(?:unsigned|pending|not signed|none|n/a|not applicable|no signature)"},
+    {"id": "plan", "label": "HBOT treatment plan documented", "kind": "pattern", "fields": ["HBOT treatment plan"], "positive": "(?:documented|planned|recommended)[.]?", "negative": "(?:not documented|not recommended|not initiated|not applicable)[.]?"},
+    {"id": "supervision", "label": "Physician supervision documented", "kind": "pattern", "fields": ["Physician supervision"], "positive": "(?:documented|confirmed)[.]?", "negative": "(?:not documented|not applicable|not planned)(?:\\s*[-\\u2014]\\s*HBOT not initiated)?[.]?"},
+    {"id": "signature", "label": "Provider name in signature field (not authenticated)", "kind": "pattern", "fields": ["Electronically signed by", "Signed by"], "positive": "(?!.*\\b(?:unsigned|pending|not|no|none|n/a)\\b)[A-Z][A-Z .,'-]{2,100}", "negative": "(?:unsigned|pending|not signed|none|n/a|not applicable|no signature)"},
     {"id": "session", "label": "Session pressure and length are listed (not checked)", "kind": "pattern", "fields": ["Session details"], "positive": "ATA [1-9]\\d?(?:\\.\\d+)?; duration [1-9]\\d{0,2} minutes", "negative": "(?:not documented|not applicable)"},
-    {"id": "reassessment", "label": "Weekly wound check is written down (made-up rule)", "kind": "pattern", "fields": ["Weekly wound reassessment"], "positive": "documented[.]?", "negative": "(?:not documented|not performed|not applicable)[.]?"},
+    {"id": "reassessment", "label": "Weekly wound check documented (simulated criterion)", "kind": "pattern", "fields": ["Weekly wound reassessment"], "positive": "documented[.]?", "negative": "(?:not documented|not performed|not applicable)[.]?"},
     {"id": "billing", "label": "Note says billing was checked (not checked by the app)", "kind": "pattern", "fields": ["Billing review"], "positive": "verified[.]?", "negative": "(?:incorrect|not supported|not verified)[.]?"}
   ]
 }

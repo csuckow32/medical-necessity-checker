@@ -169,16 +169,14 @@ def build_audit_report(request: AuditRequest) -> AuditReport:
         compliance_rate=rate,
         risk_level="NOT_ASSESSED",
         executive_summary=(
-            f"The app checked {total} practice {'visit' if total == 1 else 'visits'} with "
-            f"{len(rubrics)} matching {'checklist' if len(rubrics) == 1 else 'checklists'}. "
-            f"{passes} passed, {failures} did not pass, and {reviews} need review. "
-            f"{passes} of {total} visits passed ({rate:.2f}%). "
-            + (
-                f"{unmatched} {'visit did' if unmatched == 1 else 'visits did'} not match a "
-                "checklist; check the procedure and diagnosis. " if unmatched else
-                "Every visit matched a checklist. "
-            )
-            + "This does not show whether Medicare rules are met. The app does not rate risk or predict future results."
+            f"The simulated audit includes {total} {'encounter' if total == 1 else 'encounters'} "
+            f"and {len(rubrics)} matched {'checklist' if len(rubrics) == 1 else 'checklists'}. "
+            f"{passes} passed, {failures} did not pass, and {reviews} require review. "
+            f"The simulated pass rate is {rate:.2f}% ({passes} of {total} encounters). "
+            f"{unmatched} {'encounter did' if unmatched == 1 else 'encounters did'} not match "
+            f"a checklist and {'is' if unmatched == 1 else 'are'} included in the review count and total. "
+            "Simulated results do not determine official CMS coverage, reimbursement, "
+            "or medical necessity. The app does not rate risk or predict future results."
         ),
         criteria=criteria,
         findings=findings,

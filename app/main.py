@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.audit import AuditReport, AuditRequest, build_audit_report
@@ -14,9 +14,9 @@ from app.workspace import TeachingWorkspace
 STATIC_DIR = Path(__file__).parent / "static"
 
 app = FastAPI(
-    title="Medical Necessity Checker",
+    title="ComplyLoop Audit Tool",
     description=(
-        "Capstone demo for checking made-up notes against example checklists."
+        "Capstone demo for checking simulated notes against example checklists."
     ),
     version="0.1.0",
 )
@@ -24,12 +24,21 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 @app.get("/", include_in_schema=False)
-@app.get("/checker", include_in_schema=False)
+@app.get("/provider-note-review", include_in_schema=False)
 @app.get("/audit", include_in_schema=False)
-@app.get("/dashboard", include_in_schema=False)
 @app.get("/cap", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/checker", include_in_schema=False)
+def legacy_checker() -> RedirectResponse:
+    return RedirectResponse("/provider-note-review", status_code=307)
+
+
+@app.get("/dashboard", include_in_schema=False)
+def legacy_dashboard() -> RedirectResponse:
+    return RedirectResponse("/", status_code=307)
 
 
 @app.get("/health")

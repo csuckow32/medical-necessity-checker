@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Medical Necessity Checker — Capstone Project</title>
+    <title>ComplyLoop Audit Tool — Capstone Project</title>
     <link rel="stylesheet" href="/static/css/style.css?v=sticky-toolbar-title">
   </head>
   <body>
@@ -12,59 +12,55 @@
       <div class="page-toolbar">
         <p class="eyebrow site-eyebrow">Capstone Project</p>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="/" data-app-link>Home</a>
-          <a href="/checker" data-app-link>Checker</a>
-          <a href="/audit" data-app-link>Audit Summary</a>
-          <a href="/dashboard" data-app-link>Dashboard</a>
-          <a href="/cap" data-app-link>Improvement Plan</a>
+          <a href="/" data-app-link>Dashboard</a>
+          <a href="/provider-note-review" data-app-link>Chart Review</a>
+          <a href="/audit" data-app-link>Audit Findings</a>
+          <a href="/cap" data-app-link>Corrective Plan</a>
         </nav>
-        <h1 id="page-title" tabindex="-1">Medical Necessity Checker</h1>
+        <h1 id="page-title" tabindex="-1">ComplyLoop Audit Tool</h1>
       </div>
       <header>
         <p class="intro" id="page-description">Practice reviewing a note with a checklist.</p>
-        <p class="notice"><strong>For learning only.</strong> All rules are made up. The HBOT (hyperbaric oxygen therapy)
-          and DEXA (bone density scan) examples use real code labels for teaching.
-          This tool does not determine Medicare coverage or guide care or billing. Use made-up information only;
-          do not enter real patient information.</p>
+        <p class="notice"><strong>Educational simulation only.</strong> Audit criteria are illustrative and do not
+          represent official Medicare coverage policies or clinical or billing guidance. Some examples use real
+          code labels. Use synthetic data only; do not enter real patient information, including de-identified records.</p>
       </header>
       <noscript><p class="notice">Enable JavaScript to navigate the tools. No notes are saved automatically.</p></noscript>
 
       <section class="card" id="home-section" data-page="/" aria-labelledby="home-title">
-        <h2 id="home-title">About this demo</h2>
-        <p>This capstone project is a small demo for
-        practicing how to review made-up provider notes with two example checklists.
-        The checklists are not real coverage rules.</p>
-        <p>Choose a tool to check a note, review practice visits, or make a plan for improvement.</p>
+        <h2 id="home-title">About this application</h2>
+        <p>This capstone prototype demonstrates documentation review using simulated provider records
+        and example audit criteria. The criteria are not real coverage rules.</p>
+        <p>Choose a tool to review a note, summarize simulated encounters, or create a corrective plan.</p>
         <div class="home-grid">
-          <a class="tool-link" href="/checker" data-app-link><strong>Medical Necessity Checker</strong><span>Check a note and confirm its diagnosis.</span></a>
-          <a class="tool-link" href="/audit" data-app-link><strong>Audit Summary</strong><span>Review several visits and print a summary.</span></a>
-          <a class="tool-link" href="/dashboard" data-app-link><strong>Dashboard</strong><span>See audit results and progress on your plan.</span></a>
-          <a class="tool-link" href="/cap" data-app-link><strong>Improvement Plan</strong><span>Set tasks and dates, then save your work.</span></a>
+          <a class="tool-link" href="/provider-note-review" data-app-link><strong>Chart Review</strong><span>Review documentation and confirm a supported diagnosis.</span></a>
+          <a class="tool-link" href="/audit" data-app-link><strong>Audit Findings</strong><span>Summarize encounter findings and export an audit report.</span></a>
+          <a class="tool-link" href="/cap" data-app-link><strong>Corrective Plan</strong><span>Assign tasks, set target dates, and track progress.</span></a>
         </div>
       </section>
 
-      <section class="card" id="note-section" data-page="/checker" aria-labelledby="note-title">
+      <section class="card" id="note-section" data-page="/provider-note-review" aria-labelledby="note-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Check a note</p>
-            <h2 id="note-title">Check a provider note</h2>
+            <h2 id="note-title">Audit Provider Documentation</h2>
           </div>
           <span class="demo-tag">Example checklists</span>
         </div>
-        <p>Paste a made-up note. The app looks for a diagnosis, then checks the note against a
-          documentation checklist. It does not check who signed the note.</p>
+        <p>Enter a synthetic clinical note. The app looks for supported diagnoses and checks labeled
+          documentation fields against example criteria. It does not authenticate signatures.</p>
         <form id="note-form">
-          <label for="note-procedure">Procedure code to check</label>
+          <label for="note-procedure">Procedure code (CPT / HCPCS)</label>
           <input id="note-procedure" value="99183" maxlength="20" required autocomplete="off">
           <p class="hint">Examples: HBOT (99183) with E11.621, or DEXA (77080) with M81.0.
             A diagnosis by itself does not show whether a real service is covered.</p>
-          <label for="provider-note">Practice provider note</label>
+          <label for="provider-note">Simulated clinical note</label>
           <textarea id="provider-note" rows="13" maxlength="20000" required
             spellcheck="false" autocomplete="off"
-            placeholder="Paste a made-up note. Never use real patient information."></textarea>
-          <p class="hint">Choose a sample below, or paste a made-up note. Never use real patient information.
-            The checker looks for specific labels in the note.</p>
-          <label for="note-example">Choose a demo note (optional)</label>
+            placeholder="Paste a synthetic note. Never use real patient information."></textarea>
+          <p class="hint">Choose a sample below, or paste a synthetic note. Never use real patient information.
+            The app looks for specific labels in the note.</p>
+          <label for="note-example">Select sample clinical record (optional)</label>
           <select id="note-example" disabled>
             <option value="">Select a demo note</option>
             <option value="hbot" data-procedure="99183">HBOT Grade II</option>
@@ -72,83 +68,84 @@
             <option value="dexa-fail" data-procedure="77080" data-fail="true">DEXA fail</option>
           </select>
           <div class="note-actions">
-            <button type="submit" id="analyze-note">Find diagnosis &amp; checklist</button>
+            <button type="submit" id="analyze-note">Find diagnosis &amp; load criteria</button>
           </div>
           <p class="error" id="note-error" role="alert" hidden></p>
         </form>
         <div id="diagnosis-review" hidden>
-          <h3>Check the diagnoses found</h3>
+          <h3>Review extracted diagnosis</h3>
           <p class="hint">Choose a diagnosis that appears in the note. The app does not diagnose anyone.</p>
           <div id="note-diagnoses"></div>
-          <button type="button" id="confirm-note" disabled>Use this diagnosis and check the note</button>
+          <button type="button" id="confirm-note" disabled>Confirm diagnosis &amp; run audit</button>
         </div>
       </section>
 
-      <section class="card" id="note-report" data-page="/checker" aria-labelledby="note-report-title" hidden>
+      <section class="card" id="note-report" data-page="/provider-note-review" aria-labelledby="note-report-title" hidden>
         <div class="section-heading">
-          <h2 id="note-report-title">Note results</h2>
+          <h2 id="note-report-title">Encounter audit results</h2>
           <button type="button" class="secondary-button" id="print-note">Print report</button>
         </div>
         <p><strong>Procedure:</strong> <span id="note-report-procedure"></span></p>
         <p><strong>Confirmed diagnosis:</strong> <span id="note-report-diagnosis"></span></p>
-        <p><strong>Practice result:</strong> <span class="status-badge" id="note-overall"></span></p>
+        <p><strong>Simulation result:</strong> <span class="status-badge" id="note-overall"></span></p>
         <p id="note-policy"></p>
         <p id="note-explanation" aria-live="polite"></p>
         <ul class="evidence-list" id="note-checklist"></ul>
-        <div class="notice"><strong>Important limits</strong><ul id="note-warnings"></ul></div>
+        <div class="notice"><strong>Audit scope &amp; system limitations</strong><ul id="note-warnings"></ul></div>
         <form id="add-encounter-form" class="audit-controls">
-          <h3>Add this note to the visit list</h3>
-          <label for="encounter-id">Visit name or ID</label>
+          <h3>Log encounter to audit sample</h3>
+          <label for="encounter-id">Encounter ID</label>
           <input id="encounter-id" required maxlength="40" pattern="[A-Za-z0-9_\-]+"
             placeholder="DEMO-001" autocomplete="off">
-          <label for="encounter-date">Visit date</label>
+          <label for="encounter-date">Date of service (DOS)</label>
           <input id="encounter-date" type="date" required>
-          <button id="add-encounter" type="submit" disabled>Add visit to audit</button>
+          <button id="add-encounter" type="submit" disabled>Add encounter to sample</button>
           <p id="encounter-message" role="status"></p>
           <p id="encounter-error" class="error" role="alert" hidden></p>
-          <a href="/audit" data-app-link>Continue to Audit Summary</a>
+          <a href="/audit" data-app-link>Continue to Audit Findings</a>
         </form>
       </section>
 
       <section class="card" id="audit-section" data-page="/audit" aria-labelledby="audit-title">
-        <p class="eyebrow">Review visits</p>
-        <h2 id="audit-title">Visit summary</h2>
-        <p>Add checked notes from the <a href="/checker" data-app-link>Checker</a>.
-          Then make a summary, review the <a href="/dashboard" data-app-link>results</a>,
-          or update your <a href="/cap" data-app-link>plan</a>.</p>
-        <p class="notice">Use sample visits only. Your notes stay here until you refresh or close the page.
-          Download the summary to keep the results. It only shows a few lines from each note.</p>
+        <p class="eyebrow">Audit sample</p>
+        <h2 id="audit-title">Encounter Audit Summary</h2>
+        <p>Add audited encounters from <a href="/provider-note-review" data-app-link>Chart Review</a>
+          to generate a simulated report, review <a href="/" data-app-link>results</a>,
+          or update your <a href="/cap" data-app-link>corrective plan</a>.</p>
+        <p class="notice"><strong>Session storage notice:</strong> Use synthetic records only. Work stays in this
+          tab until you refresh or close it. Export the audit report to retain findings; it contains excerpts,
+          not full submitted notes, and cannot restore your session.</p>
         <form id="audit-form" class="audit-controls">
-          <label for="audit-auditor">Reviewer name</label>
+          <label for="audit-auditor">Lead auditor</label>
           <input id="audit-auditor" required maxlength="100" placeholder="Example reviewer">
           <div class="report-grid">
-            <div><label for="audit-start">First visit date</label><input id="audit-start" type="date" required></div>
-            <div><label for="audit-end">Last visit date</label><input id="audit-end" type="date" required></div>
+            <div><label for="audit-start">Audit period start date (DOS)</label><input id="audit-start" type="date" required></div>
+            <div><label for="audit-end">Audit period end date (DOS)</label><input id="audit-end" type="date" required></div>
           </div>
-          <p id="audit-sample" aria-live="polite">No visits added.</p>
+          <p id="audit-sample" aria-live="polite">0 encounters in audit sample (maximum 100).</p>
           <ul id="audit-encounters"></ul>
-          <button type="submit" id="generate-audit" disabled>Generate summary</button>
+          <button type="submit" id="generate-audit" disabled>Generate audit report</button>
           <p id="audit-error" class="error" role="alert" hidden></p>
         </form>
         <div id="audit-report" hidden>
           <div class="section-heading">
-            <h3>Visit report</h3>
+            <h3>Simulated Audit Report</h3>
             <div class="note-actions audit-controls">
-              <button type="button" id="print-audit" class="secondary-button">Print summary</button>
-              <button type="button" id="download-audit" class="secondary-button">Save summary file</button>
+              <button type="button" id="print-audit" class="secondary-button">Print audit report</button>
+              <button type="button" id="download-audit" class="secondary-button">Export audit report</button>
             </div>
           </div>
           <p id="audit-metadata"></p>
-          <h3>Summary</h3>
+          <h3>Executive summary</h3>
           <p id="audit-summary" aria-live="polite"></p>
-          <h3>Results by visit</h3>
-          <p class="hint">“Other checklist” means the visit used a different checklist.
+          <h3>Encounter-level findings</h3>
+          <p class="hint">“Different checklist” means the visit used a different checklist.
             “No match” means this demo could not match the visit to a checklist. All visits count in the total.
             Item results include only visits that used that checklist.</p>
           <div class="table-scroll" role="region" aria-label="Visit results table" tabindex="0">
             <table id="audit-matrix"></table>
           </div>
-          <h3>Results by documentation checklist item</h3>
+          <h3>Findings by audit criterion</h3>
           <div class="table-scroll" role="region" aria-label="Checklist item results" tabindex="0">
             <table id="audit-rates"></table>
           </div>
@@ -161,67 +158,68 @@
               checklist. The app does not check other records, test results, or bills.</p>
             <div id="audit-evidence"></div>
           </details>
-          <div class="notice"><strong>Important limits</strong><ul id="audit-warnings"></ul></div>
+          <div class="notice"><strong>Audit scope &amp; system limitations</strong><ul id="audit-warnings"></ul></div>
         </div>
       </section>
 
-      <section class="card" id="dashboard-section" data-page="/dashboard" aria-labelledby="dashboard-title">
-        <h2 id="dashboard-title">Audit results</h2>
+      <section class="card" id="dashboard-section" data-page="/" aria-labelledby="dashboard-title">
+        <h2 id="dashboard-title">Simulated Audit Summary</h2>
         <p id="cap-baseline" aria-live="polite">Create an audit to see the current results.</p>
         <h3>Items to check</h3>
         <ul id="cap-deficiencies"></ul>
         <h3>Results for each checklist item</h3>
-        <p id="dashboard-empty">Create a summary in the Audit Summary to see results here.</p>
+        <p id="dashboard-empty">Create a summary in Audit Findings to see results here.</p>
         <div class="table-scroll" role="region" aria-label="Dashboard category rates" tabindex="0">
           <table id="dashboard-rates"></table>
         </div>
-        <h3>Plan progress</h3>
+        <h3>Corrective plan progress</h3>
         <p id="dashboard-progress" aria-live="polite"></p>
-        <p>To see if results have changed, run another audit with a similar set of visits.</p>
-        <div class="note-actions"><a href="/audit" data-app-link>Open Audit Summary</a>
-          <a href="/cap" data-app-link>Open improvement plan</a></div>
+        <p>Run a follow-up sample audit to compare results against the simulated criteria.</p>
+        <div class="note-actions"><a href="/audit" data-app-link>Open Audit Findings</a>
+          <a href="/cap" data-app-link>Open Corrective Plan</a></div>
       </section>
 
       <section class="card" id="improvement-section" data-page="/cap" aria-labelledby="improvement-title">
-        <p class="eyebrow">Plan next steps</p>
-        <h2 id="improvement-title">Improvement Plan</h2>
-        <p class="notice">For practice only. A goal is not a promise. Update each task as you work on it.
-          Run another similar audit to compare results. Never change a note just to make it pass.</p>
+        <p class="eyebrow">Remediation workflow</p>
+        <h2 id="improvement-title">Corrective Action Plan (CAP)</h2>
+        <p class="notice"><strong>Compliance integrity notice:</strong> For educational simulation only.
+          Update task statuses and conduct a follow-up audit to compare results. Never alter historical
+          medical records to force compliance.</p>
         <p id="cap-audit-summary" aria-live="polite">Make an audit first to see which items need attention.</p>
-        <p><a href="/dashboard" data-app-link>See audit results and items to check</a></p>
+        <p><a href="/" data-app-link>View baseline audit findings and criteria</a></p>
         <form id="cap-form">
-          <label for="cap-start">Plan start date</label>
+          <label for="cap-start">CAP effective date</label>
           <input id="cap-start" type="date" required>
-          <label for="cap-target">Goal: pass rate</label>
+          <label for="cap-target">Target simulated pass rate (%)</label>
           <input id="cap-target" type="number" min="0" max="100" step="0.01" value="95" required>
           <p id="cap-goal"></p>
           <div id="cap-actions"></div>
-          <p>Use your audit results to choose a goal. Run another audit to compare.
-            Finishing tasks does not prove that a note meets real rules.</p>
+          <p>Set a target from the baseline findings and use a follow-up sample to compare results.
+            Completing simulated CAP tasks does not establish real compliance or regulatory certification.</p>
           <div class="note-actions">
-            <button type="button" id="print-cap">Print plan</button>
-            <button type="submit">Save my work</button>
+            <button type="button" id="print-cap">Print CAP</button>
+            <button type="submit">Export audit &amp; CAP file</button>
           </div>
         </form>
         <div class="audit-controls">
-          <label for="workspace-file">Choose a saved work file</label>
+          <label for="workspace-file">Import saved audit file</label>
           <input id="workspace-file" type="file" accept=".json,application/json">
           <label class="check-row"><input id="import-confirm" type="checkbox">
-            Replace the visits and plan on this page with the saved file.</label>
-          <button type="button" id="import-workspace">Check file and restore work</button>
+            Overwrite the current audit sample and CAP with the imported file.</label>
+          <button type="button" id="import-workspace">Validate &amp; restore session</button>
         </div>
-        <p class="notice">Saved work files include full practice notes and plan details. They are not password-protected.
-          Report files include only short note quotes and cannot restore your work. Use made-up information only,
-          and keep downloaded files safe.</p>
+        <p class="notice"><strong>Data security notice:</strong> Exported session files contain full synthetic notes
+          and CAP details without encryption. Store files securely; never include real patient information.
+          Audit reports contain excerpts and cannot restore your session.</p>
         <p id="workspace-message" role="status"></p>
         <p id="workspace-error" class="error" role="alert" hidden></p>
       </section>
 
-      <section class="card" id="manual-section" data-page="/checker" aria-labelledby="form-title">
+      <section class="card" id="manual-section" data-page="/provider-note-review" aria-labelledby="form-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow">01 / Check</p>
-            <h2 id="form-title">Try a simple checklist</h2>
+            <h2 id="form-title">Manual Audit Criteria Review</h2>
           </div>
           <span class="demo-tag">Example data</span>
         </div>
@@ -231,7 +229,7 @@
             <option value="">Loading rules...</option>
           </select>
 
-          <label for="icd10">Made-up diagnosis code</label>
+          <label for="icd10">Simulated diagnosis code</label>
           <input id="icd10" name="icd10" list="diagnosis-options" required autocomplete="off"
             placeholder="Choose a practice diagnosis" disabled>
           <datalist id="diagnosis-options"></datalist>
@@ -242,12 +240,12 @@
             <div id="checklist" aria-live="polite"><p>Loading documentation checklist...</p></div>
           </fieldset>
 
-          <button id="submit-button" type="submit" disabled>Run check</button>
+          <button id="submit-button" type="submit" disabled>Evaluate criteria</button>
           <p id="form-error" class="error" role="alert" hidden></p>
         </form>
       </section>
 
-      <section class="card" id="results" data-page="/checker" aria-labelledby="results-title" hidden>
+      <section class="card" id="results" data-page="/provider-note-review" aria-labelledby="results-title" hidden>
         <div class="section-heading">
           <div>
             <p class="eyebrow">02 / Result</p>
@@ -296,10 +294,10 @@
       </section>
       <p id="startup-error" class="error" role="alert" hidden></p>
     </main>
-    <script src="/static/js/navigation.js?v=capstone" defer></script>
-    <script src="/static/js/app.js" defer></script>
+    <script src="/static/js/navigation.js?v=audit-cap-wording" defer></script>
+    <script src="/static/js/app.js?v=simulation-wording" defer></script>
     <script src="/static/js/notes.js?v=demo-dropdown" defer></script>
-    <script src="/static/js/audit.js?v=practice" defer></script>
-    <script src="/static/js/improvement.js?v=practice" defer></script>
+    <script src="/static/js/audit.js?v=audit-cap-wording" defer></script>
+    <script src="/static/js/improvement.js?v=audit-cap-wording" defer></script>
   </body>
 </html>

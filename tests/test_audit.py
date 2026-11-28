@@ -55,6 +55,9 @@ def test_ten_encounters_produce_consistent_seventy_percent_report() -> None:
     assert data["sample_size"] == 10
     assert (data["pass_count"], data["fail_count"], data["review_count"]) == (7, 3, 0)
     assert data["compliance_rate"] == 70
+    assert "7 passed, 3 did not pass, and 0 require review" in data["executive_summary"]
+    assert "70.00% (7 of 10 encounters)" in data["executive_summary"]
+    assert "0 encounters did not match" in data["executive_summary"]
     rates = {item["id"]: item for item in data["criteria"]}
     assert rates["diagnosis"]["rate"] == 100
     assert rates["wagner"]["rate"] == 70
@@ -87,6 +90,10 @@ def test_review_and_unsupported_rows_stay_in_denominator() -> None:
     assert rates["reassessment"]["review_required"] == 1
     assert rates["diagnosis"]["review_required"] == 0
     assert data["unmatched_count"] == 1
+    assert "1 passed, 0 did not pass, and 2 require review" in data["executive_summary"]
+    assert "33.33% (1 of 3 encounters)" in data["executive_summary"]
+    assert "1 encounter did not match a checklist" in data["executive_summary"]
+    assert "included in the review count and total" in data["executive_summary"]
     assert all(item["denominator"] == 2 for item in data["criteria"])
     assert all(
         item["met"] + item["not_met"] + item["review_required"] == item["denominator"]

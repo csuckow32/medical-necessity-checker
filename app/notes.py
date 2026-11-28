@@ -111,7 +111,7 @@ DIAGNOSIS_LABELS = {
     item.code: item.label for policy in NOTE_POLICIES for item in policy.diagnoses
 }
 WARNINGS = [
-    "Use made-up notes only. Do not enter real patient information.",
+    "Use synthetic notes only. Do not enter real patient information, including de-identified records.",
     "The app looks for codes or names in the note. It does not diagnose anyone. Check each code it finds.",
     "These checklists are examples only. They are not Medicare rules and do not decide coverage.",
     "The app can see a name in the signature field, but it does not check who signed the note. "
@@ -226,7 +226,7 @@ def evaluate_criterion(
             assert criterion.minimum_grade is not None
             status = "MET" if number >= criterion.minimum_grade else "NOT_MET"
     explanations = {
-        "MET": "The note has information for this checklist item.",
+        "MET": "Matching information was found in the note; its accuracy was not verified.",
         "NOT_MET": "The note does not have the information needed for this item.",
         "REVIEW_REQUIRED": "Information is missing, unclear, or does not match. Check the note.",
     }

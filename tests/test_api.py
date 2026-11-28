@@ -9,11 +9,34 @@ client = TestClient(app)
 def test_health_and_frontend() -> None:
     assert client.get("/health").json() == {"status": "ok"}
     assert client.get("/status").json() == {"status": "ok"}
-    assert "Medical Necessity Checker" in client.get("/").text
+    assert "ComplyLoop Audit Tool" in client.get("/").text
+
+
+def test_chart_review_labels_keep_existing_route() -> None:
+    html = client.get("/provider-note-review").text
+    navigation = client.get("/static/js/navigation.js").text
+    assert 'href="/provider-note-review" data-app-link>Chart Review</a>' in html
+    assert '"/provider-note-review": ["Chart Review"' in navigation
+    assert '"/": ["ComplyLoop Audit Tool"' in navigation
+    assert client.get("/openapi.json").json()["info"]["title"] == "ComplyLoop Audit Tool"
+
+
+def test_legacy_checker_url_redirects_to_provider_note_review() -> None:
+    response = client.get("/checker", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/provider-note-review"
+    assert client.get("/checker").status_code == 200
+
+
+def test_legacy_dashboard_url_redirects_to_home() -> None:
+    response = client.get("/dashboard", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/"
+    assert client.get("/dashboard").status_code == 200
 
 
 @pytest.mark.parametrize("path", [
-    "/", "/checker", "/audit", "/dashboard", "/cap",
+    "/", "/provider-note-review", "/audit", "/cap",
 ])
 def test_frontend_page_routes_support_direct_navigation(path: str) -> None:
     response = client.get(path)

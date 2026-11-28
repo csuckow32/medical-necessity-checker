@@ -5,10 +5,10 @@ const workspaceError = document.getElementById("workspace-error");
 const workspaceMessage = document.getElementById("workspace-message");
 let workspaceBusy = false;
 const actionDefaults = [
-  ["Show staff how to use the checklist", "Team lead", 14],
-  ["Make the note form easier to use", "Clinic manager", 30],
-  ["Plan a note check before billing", "Billing team", 45],
-  ["Check a few notes each week for the first month", "Team lead", 30],
+  ["Conduct provider and coder education on documentation criteria", "Clinical Documentation Lead", 14],
+  ["Update EHR templates with documentation prompts", "Clinic / EHR Manager", 30],
+  ["Plan a simulated pre-bill chart review", "Revenue Integrity / Billing Lead", 45],
+  ["Perform weekly targeted sample audits for 30 days", "Compliance Auditor / Team Lead", 30],
   ["Review the dashboard each month", "Clinic manager", 30],
   ["Run another audit and compare results", "Team lead", 90],
 ];
@@ -33,8 +33,8 @@ function renderActions(actions) {
     const legend = document.createElement("legend");
     legend.textContent = `Action ${index + 1}`;
     fieldset.append(legend);
-    [["action", "Action", "text", 200], ["owner", "Person responsible", "text", 100],
-      ["deadline", "Deadline", "date"]].forEach(([key, title, type, limit]) => {
+    [["action", "Action", "text", 200], ["owner", "Action owner", "text", 100],
+      ["deadline", "Target completion date", "date"]].forEach(([key, title, type, limit]) => {
       const label = document.createElement("label");
       label.textContent = title;
       const input = document.createElement("input");
@@ -75,11 +75,14 @@ function readCap() {
 
 function updateImprovement() {
   const baseline = document.getElementById("cap-baseline");
+  const variance = generatedAudit && capTarget.value !== "" && capTarget.validity.valid
+    ? `${(generatedAudit.compliance_rate - Number(capTarget.value)).toFixed(2)} percentage points`
+    : "Set a valid target";
   baseline.textContent = generatedAudit
-    ? `Current pass rate: ${generatedAudit.compliance_rate}% (${generatedAudit.pass_count} of ${generatedAudit.sample_size} visits). ` +
-      `Dates: ${generatedAudit.period_start} to ${generatedAudit.period_end}. ` +
-      `The pass rate is ${Math.max(0, Number(capTarget.value) - generatedAudit.compliance_rate).toFixed(2)} points below your goal. ` +
-      "The app does not measure risk or predict future results."
+    ? `Simulated pass rate: ${generatedAudit.compliance_rate}% (${generatedAudit.pass_count} of ${generatedAudit.sample_size} encounters). ` +
+      `Audit period: ${generatedAudit.period_start} to ${generatedAudit.period_end}. ` +
+      `Variance from target (rate minus target): ${variance}. ` +
+      "This does not measure real compliance or predict future results."
     : "Make an audit to see results. Results clear when you change the visits.";
   const list = document.getElementById("cap-deficiencies");
   list.replaceChildren();
@@ -97,14 +100,15 @@ function updateImprovement() {
   const actions = readCap().actions;
   const completed = actions.filter((action) => action.status === "Completed").length;
   document.getElementById("cap-audit-summary").textContent = generatedAudit
-    ? `Audit result: ${generatedAudit.pass_count} of ${generatedAudit.sample_size} visits passed ` +
-      `(${generatedAudit.compliance_rate}%). Dates: ${generatedAudit.period_start} to ${generatedAudit.period_end}.`
+    ? `Baseline simulated pass rate: ${generatedAudit.compliance_rate}% ` +
+      `(${generatedAudit.pass_count} of ${generatedAudit.sample_size} encounters passed). ` +
+      `Audit period: ${generatedAudit.period_start} to ${generatedAudit.period_end}.`
     : "Make an audit first to see which items need attention.";
   const empty = document.getElementById("dashboard-empty");
   empty.hidden = !!generatedAudit;
   document.getElementById("dashboard-rates").hidden = !generatedAudit;
   if (generatedAudit) {
-    createAuditTable("dashboard-rates", ["Documentation checklist item", "Met", "Not met", "Need review", "Visits checked", "Percent met"],
+    createAuditTable("dashboard-rates", auditCriterionHeaders,
       generatedAudit.criteria.map((item) => [
         item.label, item.met, item.not_met, item.review_required,
         item.denominator, `${item.rate}%`,
@@ -116,12 +120,12 @@ function updateImprovement() {
     list.prepend(item);
   }
   document.getElementById("dashboard-progress").textContent =
-    `${completed} of ${actions.length} tasks marked done. ` +
-    `Goal: ${capTarget.value}%. ` +
-    (capStart.value && capStart.validity.valid ? `Run another audit by ${offsetDate(capStart.value, 90)} (90 days).` : "Set a plan start date.");
+    `Corrective actions completed: ${completed} of ${actions.length}. ` +
+    `Target pass rate: ${capTarget.value}%. ` +
+    (capStart.value && capStart.validity.valid ? `Suggested re-audit date: ${offsetDate(capStart.value, 90)} (90 days).` : "Set a plan start date.");
   document.getElementById("cap-goal").textContent = capStart.value && capStart.validity.valid
-    ? `Goal: ${capTarget.value}% of visits pass by ${offsetDate(capStart.value, 90)}. ` +
-      `${completed} of ${actions.length} tasks marked done.`
+    ? `Target: ${capTarget.value}% simulated pass rate by ${offsetDate(capStart.value, 90)}. ` +
+      `Remediation status: ${completed} of ${actions.length} corrective actions completed.`
     : "Set a start date to calculate the 90-day goal date.";
 }
 

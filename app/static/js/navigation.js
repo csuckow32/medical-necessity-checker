@@ -1,9 +1,8 @@
 const appPages = {
-  "/": ["Medical Necessity Checker", "Capstone Project"],
-  "/checker": ["Medical Necessity Checker", "Check a made-up note."],
-  "/audit": ["Audit Summary", "Review visits and make a summary."],
-  "/dashboard": ["Dashboard", "See your audit results and plan progress."],
-  "/cap": ["Improvement Plan", "Set tasks, track them, and save your work."],
+  "/": ["ComplyLoop Audit Tool", "Monitor simulated audit results, documentation gaps, and corrective plan progress."],
+  "/provider-note-review": ["Chart Review", "Review a simulated provider note."],
+  "/audit": ["Audit Findings", "Summarize simulated encounter results and generate an audit report."],
+  "/cap": ["Corrective Plan", "Assign corrective actions, set deadlines, and export your audit and plan."],
 };
 
 function navigateApp(path, {replace = false, fromHistory = false, focus = true} = {}) {
@@ -20,8 +19,8 @@ function navigateApp(path, {replace = false, fromHistory = false, focus = true} 
   });
   const [title, description] = appPages[path];
   document.title = path === "/"
-    ? "Medical Necessity Checker | Capstone Project"
-    : `${title} | Medical Necessity Checker`;
+    ? "ComplyLoop Audit Tool | Capstone Project"
+    : `${title} | ComplyLoop Audit Tool`;
   document.getElementById("page-title").textContent = title;
   document.getElementById("page-description").textContent = description;
   document.documentElement.classList.remove("pages-loading");

@@ -6,6 +6,7 @@ const generateAudit = document.getElementById("generate-audit");
 let generatedAudit = null;
 let auditVersion = 0;
 let auditBusy = false;
+const auditCriterionHeaders = ["Audit criterion", "Met", "Not met", "Requires manual review", "Encounters audited", "Met rate (simulation)"];
 
 function invalidateAudit() {
   auditVersion += 1;
@@ -35,7 +36,7 @@ function refreshSample() {
     list.append(item);
   });
   document.getElementById("audit-sample").textContent =
-    `${auditEncounters.length} practice ${auditEncounters.length === 1 ? "visit" : "visits"} added (maximum 100).`;
+    `${auditEncounters.length} ${auditEncounters.length === 1 ? "encounter" : "encounters"} in audit sample (maximum 100).`;
   generateAudit.disabled = auditBusy || !auditEncounters.length;
 }
 
@@ -93,12 +94,12 @@ function createAuditTable(id, headers, rows) {
 
 function renderAudit(data) {
   document.getElementById("audit-metadata").textContent =
-    `Reviewer: ${data.auditor}. Visit dates: ${data.period_start} to ${data.period_end}. ` +
-    `Report made: ${data.report_date}. Checklists used: ` +
-    `${data.rubrics.map((policy) => `${policy.policy_name}, version ${policy.version}`).join("; ") || "None matched"}.`;
+    `Lead auditor: ${data.auditor} | Audit period: ${data.period_start} to ${data.period_end} | ` +
+    `Report date: ${data.report_date} | Audit criteria applied: ` +
+    `${data.rubrics.map((policy) => `${policy.policy_name} (v${policy.version})`).join("; ") || "None matched"}`;
   document.getElementById("audit-summary").textContent = data.executive_summary;
   createAuditTable("audit-matrix",
-    ["Visit", "Visit date", "Documentation checklist", ...data.criteria.map((item) => item.label), "Overall"],
+    ["Encounter ID", "Date of service", "Applied audit criteria", ...data.criteria.map((item) => item.label), "Audit determination"],
     data.rows.map((row) => [
       row.encounter_id, row.service_date, row.analysis.policy?.policy_name || "No match",
       ...data.criteria.map((criterion) => {
@@ -112,7 +113,7 @@ function renderAudit(data) {
         : row.analysis.overall_result.replaceAll("_", " "),
     ]));
   createAuditTable("audit-rates",
-    ["Checklist item", "Met", "Not met", "Need review", "Visits checked", "Percent met"],
+    auditCriterionHeaders,
     data.criteria.map((item) => [
       item.label, item.met, item.not_met, item.review_required, item.denominator, `${item.rate}%`,
     ]));
@@ -132,7 +133,7 @@ function renderAudit(data) {
   }
   if (!data.findings.length && !data.unmatched_count) {
     const item = document.createElement("li");
-    item.textContent = "No checklist items need attention in these visits. This does not tell you whether Medicare will cover a service.";
+    item.textContent = "No checklist items need attention in this simulated sample. This does not determine coverage, reimbursement, or medical necessity.";
     findings.append(item);
   }
   const evidence = document.getElementById("audit-evidence");

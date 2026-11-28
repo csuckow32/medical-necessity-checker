@@ -15,15 +15,15 @@
   "required_elements": [
     {
       "id": "DEMO-INDICATION",
-      "label": "Reason for the service is written down"
+      "label": "Reason for the service documented"
     },
     {
       "id": "DEMO-PLAN",
-      "label": "Treatment plan is written down"
+      "label": "Treatment plan documented"
     },
     {
       "id": "DEMO-SUPERVISION",
-      "label": "Supervision is written down"
+      "label": "Supervision documented"
     }
   ]
 }

@@ -163,7 +163,7 @@ form.addEventListener("submit", async (event) => {
     showError(formError, error.message);
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Run check";
+    submitButton.textContent = "Evaluate criteria";
   }
 });
 
