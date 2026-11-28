@@ -4,7 +4,7 @@
 
 The ComplyLoop Audit Tool is a capstone web app for practicing documentation
 review with made-up provider notes and sample checklists. Its audit findings
-and corrective plans are simulations, not actual compliance or Medicare coverage
+and corrective plans are examples for practice, not actual compliance or Medicare coverage
 determinations.
 
 - **Live demo:** [Open the application](https://medical-necessity-checker.onrender.com/)

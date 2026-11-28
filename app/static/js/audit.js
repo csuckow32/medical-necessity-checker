@@ -6,7 +6,7 @@ const generateAudit = document.getElementById("generate-audit");
 let generatedAudit = null;
 let auditVersion = 0;
 let auditBusy = false;
-const auditCriterionHeaders = ["Audit criterion", "Met", "Not met", "Requires manual review", "Encounters audited", "Met rate (simulation)"];
+const auditCriterionHeaders = ["Audit criterion", "Met", "Not met", "Requires manual review", "Encounters audited", "Met rate (practice)"];
 
 function invalidateAudit() {
   auditVersion += 1;

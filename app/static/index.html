@@ -21,7 +21,7 @@
       </div>
       <header>
         <p class="intro" id="page-description">Practice reviewing a note with a checklist.</p>
-        <p class="notice"><strong>Educational simulation only.</strong> Audit criteria are illustrative and do not
+        <p class="notice"><strong>For practice only.</strong> Audit criteria are illustrative and do not
           represent official Medicare coverage policies or clinical or billing guidance. Some examples use real
           code labels. Use made-up information only; do not enter real patient information, including de-identified records.</p>
       </header>
@@ -88,7 +88,7 @@
         </div>
         <p><strong>Procedure:</strong> <span id="note-report-procedure"></span></p>
         <p><strong>Confirmed diagnosis:</strong> <span id="note-report-diagnosis"></span></p>
-        <p><strong>Simulation result:</strong> <span class="status-badge" id="note-overall"></span></p>
+        <p><strong>Practice result:</strong> <span class="status-badge" id="note-overall"></span></p>
         <p id="note-policy"></p>
         <p id="note-explanation" aria-live="polite"></p>
         <ul class="evidence-list" id="note-checklist"></ul>
@@ -184,7 +184,7 @@
       <section class="card" id="improvement-section" data-page="/cap" aria-labelledby="improvement-title">
         <p class="eyebrow">Remediation workflow</p>
         <h2 id="improvement-title">Corrective Action Plan (CAP)</h2>
-        <p class="notice"><strong>Compliance integrity notice:</strong> For educational simulation only.
+        <p class="notice"><strong>Compliance integrity notice:</strong> For practice only.
           Update task statuses and conduct a follow-up audit to compare results. Never alter historical
           medical records to force compliance.</p>
         <p id="cap-audit-summary" aria-live="polite">Make an audit first to see which items need attention.</p>
@@ -297,9 +297,9 @@
       <p id="startup-error" class="error" role="alert" hidden></p>
     </main>
     <script src="/static/js/navigation.js?v=audit-cap-wording" defer></script>
-    <script src="/static/js/app.js?v=simulation-wording" defer></script>
+    <script src="/static/js/app.js?v=practice-wording" defer></script>
     <script src="/static/js/notes.js?v=demo-dropdown" defer></script>
-    <script src="/static/js/audit.js?v=audit-cap-wording" defer></script>
+    <script src="/static/js/audit.js?v=practice-wording" defer></script>
     <script src="/static/js/improvement.js?v=audit-cap-wording" defer></script>
   </body>
 </html>
