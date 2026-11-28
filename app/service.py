@@ -9,7 +9,7 @@ from app.models import (
 )
 
 DISCLAIMER = (
-    "For learning only. This result uses simulated rules. It does not decide Medicare coverage "
+    "For learning only. This result uses sample rules. It does not decide Medicare coverage "
     "or guide care or billing."
 )
 

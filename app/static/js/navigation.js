@@ -1,7 +1,7 @@
 const appPages = {
-  "/": ["ComplyLoop Audit Tool", "Monitor simulated audit results, documentation gaps, and corrective plan progress."],
-  "/provider-note-review": ["Chart Review", "Review a simulated provider note."],
-  "/audit": ["Audit Findings", "Summarize simulated encounter results and generate an audit report."],
+  "/": ["ComplyLoop Audit Tool", "Monitor sample audit results, documentation gaps, and corrective plan progress."],
+  "/provider-note-review": ["Chart Review", "Review a sample provider note."],
+  "/audit": ["Audit Findings", "Summarize sample encounter results and generate an audit report."],
   "/cap": ["Corrective Plan", "Assign corrective actions, set deadlines, and export your audit and plan."],
 };
 

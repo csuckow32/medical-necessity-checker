@@ -39,7 +39,7 @@ def test_dexa_full_name_with_without_is_not_mistaken_for_negation() -> None:
     assert len(data["checklist"]) == 6
     assert all(item["status"] == "MET" for item in data["checklist"])
     assert "M81.0" in [item["code"] for item in data["diagnoses"]]
-    assert any("simulated criterion, not Medicare guidance" in warning for warning in data["warnings"])
+    assert any("sample criterion, not Medicare guidance" in warning for warning in data["warnings"])
 
 
 def test_dexa_needs_confirmation() -> None:

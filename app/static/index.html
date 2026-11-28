@@ -29,9 +29,9 @@
 
       <section class="card" id="home-section" data-page="/" aria-labelledby="home-title">
         <h2 id="home-title">About this application</h2>
-        <p>This capstone prototype demonstrates documentation review using simulated provider records
+        <p>This capstone prototype demonstrates documentation review using sample provider records
         and example audit criteria. The criteria are not real coverage rules.</p>
-        <p>Choose a tool to review a note, summarize simulated encounters, or create a corrective plan.</p>
+        <p>Choose a tool to review a note, summarize sample encounters, or create a corrective plan.</p>
         <div class="home-grid">
           <a class="tool-link" href="/provider-note-review" data-app-link><strong>Chart Review</strong><span>Review documentation and confirm a supported diagnosis.</span></a>
           <a class="tool-link" href="/audit" data-app-link><strong>Audit Findings</strong><span>Summarize encounter findings and export an audit report.</span></a>
@@ -54,7 +54,7 @@
           <input id="note-procedure" value="99183" maxlength="20" required autocomplete="off">
           <p class="hint">Examples: HBOT (99183) with E11.621, or DEXA (77080) with M81.0.
             A diagnosis by itself does not show whether a real service is covered.</p>
-          <label for="provider-note">Simulated clinical note</label>
+          <label for="provider-note">Sample clinical note</label>
           <textarea id="provider-note" rows="13" maxlength="20000" required
             spellcheck="false" autocomplete="off"
             placeholder="Paste a synthetic note. Never use real patient information."></textarea>
@@ -110,7 +110,7 @@
         <p class="eyebrow">Audit sample</p>
         <h2 id="audit-title">Encounter Audit Summary</h2>
         <p>Add audited encounters from <a href="/provider-note-review" data-app-link>Chart Review</a>
-          to generate a simulated report, review <a href="/" data-app-link>results</a>,
+          to generate a sample report, review <a href="/" data-app-link>results</a>,
           or update your <a href="/cap" data-app-link>corrective plan</a>.</p>
         <p class="notice"><strong>Session storage notice:</strong> Use synthetic records only. Work stays in this
           tab until you refresh or close it. Export the audit report to retain findings; it contains excerpts,
@@ -129,7 +129,7 @@
         </form>
         <div id="audit-report" hidden>
           <div class="section-heading">
-            <h3>Simulated Audit Report</h3>
+            <h3>Sample Audit Report</h3>
             <div class="note-actions audit-controls">
               <button type="button" id="print-audit" class="secondary-button">Print audit report</button>
               <button type="button" id="download-audit" class="secondary-button">Export audit report</button>
@@ -163,7 +163,7 @@
       </section>
 
       <section class="card" id="dashboard-section" data-page="/" aria-labelledby="dashboard-title">
-        <h2 id="dashboard-title">Simulated Audit Summary</h2>
+        <h2 id="dashboard-title">Sample Audit Summary</h2>
         <p id="cap-baseline" aria-live="polite">Create an audit to see the current results.</p>
         <h3>Items to check</h3>
         <ul id="cap-deficiencies"></ul>
@@ -174,7 +174,7 @@
         </div>
         <h3>Corrective plan progress</h3>
         <p id="dashboard-progress" aria-live="polite"></p>
-        <p>Run a follow-up sample audit to compare results against the simulated criteria.</p>
+        <p>Run a follow-up sample audit to compare results against the sample criteria.</p>
         <div class="note-actions"><a href="/audit" data-app-link>Open Audit Findings</a>
           <a href="/cap" data-app-link>Open Corrective Plan</a></div>
       </section>
@@ -190,12 +190,12 @@
         <form id="cap-form">
           <label for="cap-start">CAP effective date</label>
           <input id="cap-start" type="date" required>
-          <label for="cap-target">Target simulated pass rate (%)</label>
+          <label for="cap-target">Target sample pass rate (%)</label>
           <input id="cap-target" type="number" min="0" max="100" step="0.01" value="95" required>
           <p id="cap-goal"></p>
           <div id="cap-actions"></div>
           <p>Set a target from the baseline findings and use a follow-up sample to compare results.
-            Completing simulated CAP tasks does not establish real compliance or regulatory certification.</p>
+            Completing sample CAP tasks does not establish real compliance or regulatory certification.</p>
           <div class="note-actions">
             <button type="button" id="print-cap">Print CAP</button>
             <button type="submit">Export audit &amp; CAP file</button>
@@ -229,7 +229,7 @@
             <option value="">Loading rules...</option>
           </select>
 
-          <label for="icd10">Simulated diagnosis code</label>
+          <label for="icd10">Sample diagnosis code</label>
           <input id="icd10" name="icd10" list="diagnosis-options" required autocomplete="off"
             placeholder="Choose a practice diagnosis" disabled>
           <datalist id="diagnosis-options"></datalist>

@@ -7,7 +7,7 @@ let workspaceBusy = false;
 const actionDefaults = [
   ["Conduct provider and coder education on documentation criteria", "Clinical Documentation Lead", 14],
   ["Update EHR templates with documentation prompts", "Clinic / EHR Manager", 30],
-  ["Plan a simulated pre-bill chart review", "Revenue Integrity / Billing Lead", 45],
+  ["Plan a sample pre-bill chart review", "Revenue Integrity / Billing Lead", 45],
   ["Perform weekly targeted sample audits for 30 days", "Compliance Auditor / Team Lead", 30],
   ["Review the dashboard each month", "Clinic manager", 30],
   ["Run another audit and compare results", "Team lead", 90],
@@ -79,7 +79,7 @@ function updateImprovement() {
     ? `${(generatedAudit.compliance_rate - Number(capTarget.value)).toFixed(2)} percentage points`
     : "Set a valid target";
   baseline.textContent = generatedAudit
-    ? `Simulated pass rate: ${generatedAudit.compliance_rate}% (${generatedAudit.pass_count} of ${generatedAudit.sample_size} encounters). ` +
+    ? `Sample pass rate: ${generatedAudit.compliance_rate}% (${generatedAudit.pass_count} of ${generatedAudit.sample_size} encounters). ` +
       `Audit period: ${generatedAudit.period_start} to ${generatedAudit.period_end}. ` +
       `Variance from target (rate minus target): ${variance}. ` +
       "This does not measure real compliance or predict future results."
@@ -100,7 +100,7 @@ function updateImprovement() {
   const actions = readCap().actions;
   const completed = actions.filter((action) => action.status === "Completed").length;
   document.getElementById("cap-audit-summary").textContent = generatedAudit
-    ? `Baseline simulated pass rate: ${generatedAudit.compliance_rate}% ` +
+    ? `Baseline sample pass rate: ${generatedAudit.compliance_rate}% ` +
       `(${generatedAudit.pass_count} of ${generatedAudit.sample_size} encounters passed). ` +
       `Audit period: ${generatedAudit.period_start} to ${generatedAudit.period_end}.`
     : "Make an audit first to see which items need attention.";
@@ -124,7 +124,7 @@ function updateImprovement() {
     `Target pass rate: ${capTarget.value}%. ` +
     (capStart.value && capStart.validity.valid ? `Suggested re-audit date: ${offsetDate(capStart.value, 90)} (90 days).` : "Set a plan start date.");
   document.getElementById("cap-goal").textContent = capStart.value && capStart.validity.valid
-    ? `Target: ${capTarget.value}% simulated pass rate by ${offsetDate(capStart.value, 90)}. ` +
+    ? `Target: ${capTarget.value}% sample pass rate by ${offsetDate(capStart.value, 90)}. ` +
       `Remediation status: ${completed} of ${actions.length} corrective actions completed.`
     : "Set a start date to calculate the 90-day goal date.";
 }

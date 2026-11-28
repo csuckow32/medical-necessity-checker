@@ -16,7 +16,7 @@ The application demonstrates documentation review and corrective planning with
 illustrative criteria.
 
 - **Included:** Finding supported diagnosis codes, checking selected labeled
-  fields, summarizing simulated encounters, viewing pass rates, building a
+  fields, summarizing sample encounters, viewing pass rates, building a
   Corrective Action Plan (CAP), and exporting or restoring a session.
 - **Not included:** Medicare coverage decisions, clinical diagnosis or care
   advice, actual billing review, real patient data, user accounts, or cloud
@@ -26,8 +26,8 @@ illustrative criteria.
 
 - Find supported diagnosis codes in a synthetic note.
 - Check selected labeled fields against a sample checklist.
-- Combine simulated encounters into an audit summary.
-- Track simulated pass rates and items flagged for review.
+- Combine sample encounters into an audit summary.
+- Track sample pass rates and items flagged for review.
 - Build a Corrective Action Plan with editable tasks, owners, and due dates.
 - Export the audit and plan to a local file and restore them later.
 - Print or download audit summaries.
@@ -74,7 +74,7 @@ details without encryption or password protection. Store them securely.
 ## Technical Documentation
 
 The browser sends notes and encounters to the FastAPI backend, which checks
-selected text patterns against example criteria and returns simulated results.
+selected text patterns against example criteria and returns sample results.
 Work remains in the browser tab and is not stored in a database.
 
 | File or folder | What it does |
@@ -97,7 +97,7 @@ Work remains in the browser tab and is not stored in a database.
 - `GET /rules/{procedure}` - Get a sample manual checklist for a procedure.
 - `POST /check` - Evaluate manually selected checklist items.
 - `POST /notes/analyze` - Find supported diagnoses and check labeled note fields.
-- `POST /audits/report` - Generate an audit report from simulated encounters.
+- `POST /audits/report` - Generate an audit report from sample encounters.
 - `POST /workspace/validate` - Validate a saved session before restoring it.
 
 To try the API interactively, start the local server and visit
@@ -125,7 +125,7 @@ Deploy the service and open the URL Render provides. No database is required.
 
 ## Known Issues and Limits
 
-- The checklists are simulated, not official Medicare policies or coverage rules.
+- The checklists are samples, not official Medicare policies or coverage rules.
 - The app checks specific labeled fields and can miss information in other formats.
 - It does not diagnose patients, authenticate signatures, review actual claims,
   or make care or coverage decisions.
@@ -151,4 +151,4 @@ Deploy the service and open the URL Render provides. No database is required.
 - Improve accessibility and usability.
 - Explore secure accounts and storage if online saving becomes necessary.
 - Add expert-reviewed, up-to-date sources only if the project expands beyond
-  simulated examples.
+  samples.

@@ -133,7 +133,7 @@ function renderAudit(data) {
   }
   if (!data.findings.length && !data.unmatched_count) {
     const item = document.createElement("li");
-    item.textContent = "No checklist items need attention in this simulated sample. This does not determine coverage, reimbursement, or medical necessity.";
+    item.textContent = "No checklist items need attention in this sample. This does not determine coverage, reimbursement, or medical necessity.";
     findings.append(item);
   }
   const evidence = document.getElementById("audit-evidence");

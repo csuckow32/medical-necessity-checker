@@ -16,7 +16,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 app = FastAPI(
     title="ComplyLoop Audit Tool",
     description=(
-        "Capstone demo for checking simulated notes against example checklists."
+        "Capstone demo for checking sample notes against example checklists."
     ),
     version="0.1.0",
 )

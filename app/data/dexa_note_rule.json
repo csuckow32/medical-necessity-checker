@@ -2,13 +2,13 @@
   "policy_id": "PRACTICE-DEXA-001",
   "policy_name": "DEXA documentation checklist",
   "version": "1.0.0",
-  "jurisdiction": "Simulated example only",
+  "jurisdiction": "Sample only",
   "source": "Not an official Medicare rule or coding guide",
   "procedure": "77080",
   "diagnoses": [{"code": "M81.0", "label": "Age-related osteoporosis without current pathological fracture"}],
   "limitations": [
     "This is not an official CMS coverage policy. A diagnosis code alone does not determine coverage for a scan.",
-    "The two-year interval is a simulated criterion, not Medicare guidance. The app does not evaluate clinical exceptions, exact date intervals, or medical necessity.",
+    "The two-year interval is a sample criterion, not Medicare guidance. The app does not evaluate clinical exceptions, exact date intervals, or medical necessity.",
     "The app looks for words about the reason for the scan, risk factors, and results. It does not check whether the information or diagnosis is correct."
   ],
   "example_note": "PRACTICE NOTE - NOT A REAL PATIENT\nCPT: 77080\nDiagnosis: M81.0 - Age-related osteoporosis without current pathological fracture\nDEXA indication: Documented\nOsteoporosis risk factors: Documented\nRisk factor details: Low BMI and family history (fictional)\nPrior testing: No DEXA in the past 2 years\nProvider interpretation: Documented\nInterpretation details: Fictional T-score -2.7 at lumbar spine\nProvider Signature: Dr. Example",
@@ -16,7 +16,7 @@
     {"id": "diagnosis", "label": "Diagnosis found in note and confirmed by user", "kind": "diagnosis"},
     {"id": "indication", "label": "Clinical indication documented", "kind": "pattern", "fields": ["DEXA indication", "Indication"], "positive": "documented[.]?", "negative": "(?:not documented|screening without risk factors|not applicable)[.]?"},
     {"id": "risk_factors", "label": "Relevant risk factors documented", "kind": "pattern", "fields": ["Osteoporosis risk factors", "Risk Factors"], "positive": "documented[.]?", "negative": "(?:not documented|none|no risk factors)[.]?"},
-    {"id": "interval", "label": "No prior DEXA in the past 2 years (simulated criterion)", "kind": "pattern", "fields": ["Prior Testing"], "positive": "no DEXA in the past 2 years[.]?", "negative": "(?:DEXA within the past 2 years|repeat DEXA too soon)[.]?"},
+    {"id": "interval", "label": "No prior DEXA in the past 2 years (sample criterion)", "kind": "pattern", "fields": ["Prior Testing"], "positive": "no DEXA in the past 2 years[.]?", "negative": "(?:DEXA within the past 2 years|repeat DEXA too soon)[.]?"},
     {"id": "interpretation", "label": "Provider diagnostic interpretation documented", "kind": "pattern", "fields": ["Provider interpretation", "Interpretation"], "positive": "documented[.]?", "negative": "(?:not documented|pending)[.]?"},
     {"id": "signature", "label": "Provider name in signature field (not authenticated)", "kind": "pattern", "fields": ["Electronically signed by", "Signed by", "Provider Signature"], "positive": "(?!.*\\b(?:unsigned|pending|not|no|none|n/a)\\b)[A-Z][A-Z .,'-]{2,100}", "negative": "(?:unsigned|pending|not signed|none|n/a|not applicable|no signature)"}
   ]
