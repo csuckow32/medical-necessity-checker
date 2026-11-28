@@ -1,19 +1,19 @@
 :root {
   color-scheme: light;
   font-family: "Segoe UI", system-ui, sans-serif;
-  color: #24364b;
-  background: #f7f9fc;
+  color: #263832;
+  background: #f4f1e9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
 body {
   margin: 0;
-  padding: 3.5rem 1.25rem;
+  padding: 0 1.25rem 3.5rem;
 }
 
 main {
-  max-width: 900px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
@@ -26,28 +26,29 @@ main {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 1rem 0 0.75rem;
-  background: #f7f9fc;
+  padding: 1rem 0 0.8rem;
+  border-bottom: 1px solid #d5d9cd;
+  background: #f4f1e9;
 }
 
 .page-toolbar h1 {
-  margin-bottom: 0;
+  margin: 0.8rem 0 0;
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin: 0.5rem 0 0.75rem;
-  padding: 0.65rem;
-  border-radius: 0.65rem;
-  background: #003366;
+  margin: 0.7rem 0 0;
+  padding: 0.45rem;
+  border-radius: 0.4rem;
+  background: #293e37;
 }
 
 .site-nav a {
   padding: 0.6rem 0.75rem;
-  border-radius: 0.45rem;
-  color: white;
+  border-radius: 0.25rem;
+  color: #f8f6ee;
   text-decoration: none;
   font-weight: 650;
 }
@@ -55,7 +56,7 @@ main {
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   color: white;
-  background: #0066cc;
+  background: #52665a;
 }
 
 .home-grid {
@@ -63,21 +64,39 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 1rem;
   margin: 1.5rem 0;
+  counter-reset: workspace-tools;
 }
 
 .tool-link {
   display: grid;
   gap: 0.6rem;
-  padding: 1.25rem;
-  border: 1px solid #cbdadd;
-  border-radius: 0.65rem;
-  color: #003366;
+  padding: 1.3rem;
+  border: 1px solid #d9ddd0;
+  border-top: 3px solid #ae6849;
+  border-radius: 0.25rem;
+  color: #263832;
+  background: #faf9f4;
   text-decoration: none;
+  counter-increment: workspace-tools;
+}
+
+.tool-link::before {
+  content: "0" counter(workspace-tools) " / WORKFLOW";
+  color: #8c4c32;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.tool-link strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .tool-link:hover {
-  background: #eef5ff;
-  border-color: #0066cc;
+  background: #f2f1e8;
+  border-color: #8c4c32;
 }
 
 .tool-link span {
@@ -86,7 +105,7 @@ main {
 }
 
 a:focus-visible {
-  outline: 3px solid #66aaff;
+  outline: 3px solid #a34a29;
   outline-offset: 3px;
 }
 
@@ -105,8 +124,8 @@ a:focus-visible {
 }
 
 header {
-  max-width: 900px;
-  margin: 0 auto 2rem;
+  max-width: 1080px;
+  margin: 1rem auto 1.75rem;
 }
 
 h1,
@@ -117,17 +136,21 @@ p {
 }
 
 h1 {
-  color: #003366;
+  color: #263832;
   margin-bottom: 0.6rem;
   scroll-margin-top: 9rem;
-  font-size: clamp(2rem, 5vw, 3.1rem);
-  letter-spacing: -0.045em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
   line-height: 1.08;
 }
 
 h2 {
-  margin-bottom: 0;
-  font-size: 1.4rem;
+  margin-bottom: 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 400;
   letter-spacing: -0.025em;
 }
 
@@ -138,7 +161,7 @@ h3 {
 
 .eyebrow {
   margin-bottom: 0.55rem;
-  color: #0057ad;
+  color: #8c4c32;
   font-size: 0.72rem;
   font-weight: 750;
   letter-spacing: 0.12em;
@@ -147,17 +170,17 @@ h3 {
 
 .intro {
   margin-bottom: 1.25rem;
-  color: #526875;
+  color: #56665d;
   font-size: 1.08rem;
 }
 
 .card {
   margin: 1.2rem 0;
   padding: clamp(1.2rem, 4vw, 2rem);
-  border: 1px solid #d8e2e5;
-  border-radius: 1rem;
-  background: white;
-  box-shadow: 0 10px 35px rgb(28 58 69 / 5%);
+  border: 1px solid #dedfd4;
+  border-radius: 0.4rem;
+  background: #fffefa;
+  box-shadow: 0 8px 26px rgb(43 55 42 / 5%);
 }
 
 .section-heading {
@@ -170,10 +193,10 @@ h3 {
 
 .demo-tag {
   padding: 0.4rem 0.65rem;
-  border: 1px solid #c6dcf7;
-  border-radius: 999px;
-  color: #004c99;
-  background: #eef5ff;
+  border: 1px solid #dec8b6;
+  border-radius: 0.25rem;
+  color: #80442d;
+  background: #fbf0e7;
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -192,8 +215,8 @@ textarea {
   box-sizing: border-box;
   width: 100%;
   padding: 0.75rem 0.8rem;
-  border: 1px solid #b8c8ce;
-  border-radius: 0.5rem;
+  border: 1px solid #b9c3b6;
+  border-radius: 0.3rem;
   color: inherit;
   background: white;
   font: inherit;
@@ -215,7 +238,7 @@ textarea {
 #diagnosis-review {
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #d8e2e5;
+  border-top: 1px solid #dedfd4;
 }
 
 .evidence-list {
@@ -225,7 +248,7 @@ textarea {
 
 .evidence-list > li {
   padding: 1rem 0;
-  border-top: 1px solid #d8e2e5;
+  border-top: 1px solid #dedfd4;
   break-inside: avoid;
 }
 
@@ -241,8 +264,8 @@ textarea {
 .evidence-list blockquote {
   margin: 0.6rem 0;
   padding: 0.7rem;
-  border-left: 3px solid #0066cc;
-  background: #eef5ff;
+  border-left: 3px solid #8c4c32;
+  background: #f7f1e8;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -258,20 +281,20 @@ textarea {
 }
 
 input::placeholder {
-  color: #81929a;
+  color: #66746d;
 }
 
 input:disabled,
 select:disabled {
-  color: #6b7d84;
-  background: #f2f5f5;
+  color: #67736a;
+  background: #f2f3ee;
 }
 
 fieldset {
   margin: 1.35rem 0;
   padding: 0.5rem 1.1rem 1rem;
-  border: 1px solid #d8e2e5;
-  border-radius: 0.65rem;
+  border: 1px solid #dedfd4;
+  border-radius: 0.3rem;
 }
 
 .check-row {
@@ -285,15 +308,15 @@ fieldset {
 .check-row input {
   width: auto;
   margin-top: 0.2rem;
-  accent-color: #0066cc;
+  accent-color: #31574a;
 }
 
 button {
   padding: 0.75rem 1.1rem;
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: 0.3rem;
   color: white;
-  background: #0066cc;
+  background: #31574a;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -301,7 +324,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: #004c99;
+  background: #213e34;
   transform: translateY(-1px);
 }
 
@@ -311,24 +334,24 @@ button:disabled {
 }
 
 .secondary-button {
-  border: 1px solid #cbdadd;
-  color: #003366;
+  border: 1px solid #b9c3b6;
+  color: #263e34;
   background: white;
 }
 
 .secondary-button:hover:not(:disabled) {
-  background: #eef5ff;
+  background: #eef1e9;
 }
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #66aaff;
+  outline: 3px solid #a34a29;
   outline-offset: 2px;
 }
 
 textarea:focus-visible {
-  outline: 3px solid #66aaff;
+  outline: 3px solid #a34a29;
   outline-offset: 2px;
 }
 
@@ -344,7 +367,7 @@ textarea:focus-visible {
 
 .hint {
   margin: 0.45rem 0 0;
-  color: #526875;
+  color: #56665d;
   font-size: 0.9rem;
 }
 
@@ -368,14 +391,14 @@ textarea:focus-visible {
   display: grid;
   gap: 0.6rem;
   padding: 1rem;
-  border: 1px solid #e0e8e9;
-  border-radius: 0.65rem;
-  background: #f4f8ff;
+  border: 1px solid #e1e4d8;
+  border-radius: 0.3rem;
+  background: #f5f6ef;
 }
 
 .metric-label,
 .list-label {
-  color: #526875;
+  color: #56665d;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -424,7 +447,7 @@ textarea:focus-visible {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
   padding: 1.25rem 0;
-  border-top: 1px solid #e5ebec;
+  border-top: 1px solid #e2e5dc;
 }
 
 .details-list {
@@ -436,11 +459,11 @@ textarea:focus-visible {
   grid-template-columns: minmax(6rem, 0.7fr) minmax(0, 1.3fr);
   gap: 0.8rem;
   padding: 0.55rem 0;
-  border-bottom: 1px solid #edf1f2;
+  border-bottom: 1px solid #e9ebe3;
 }
 
 .details-list dt {
-  color: #526875;
+  color: #56665d;
   font-size: 0.85rem;
 }
 
@@ -466,14 +489,14 @@ textarea:focus-visible {
 }
 
 .empty-item {
-  color: #647982;
+  color: #617068;
   font-style: italic;
 }
 
 .explanation-panel {
   padding: 1.1rem;
-  border-radius: 0.65rem;
-  background: #eef5ff;
+  border-radius: 0.3rem;
+  background: #f3f4ec;
 }
 
 .explanation-panel p {
@@ -510,14 +533,14 @@ table {
 
 th,
 td {
-  border: 1px solid #d8e2e5;
+  border: 1px solid #dedfd4;
   padding: 0.65rem;
   text-align: left;
   vertical-align: top;
 }
 
 thead th {
-  background: #eef5ff;
+  background: #eef1e9;
 }
 
 #audit-encounters li,
@@ -613,7 +636,13 @@ thead th {
 
 @media (max-width: 620px) {
   body {
-    padding: 1.5rem 0.8rem;
+    padding: 0 0.8rem 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
   }
 
   .result-summary {
