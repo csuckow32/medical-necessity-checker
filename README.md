@@ -3,7 +3,7 @@
 ## Capstone Project
 
 The ComplyLoop Audit Tool is a capstone web app for practicing documentation
-review with made-up provider notes and sample checklists. Its audit findings
+review with mock provider notes and sample checklists. Its audit findings
 and corrective plans are examples for practice, not actual compliance or Medicare coverage
 determinations.
 
@@ -42,22 +42,11 @@ illustrative criteria.
 
 ## Installation
 
-The live demo can be used in a browser without installation. To run a local
-copy, install Python 3.10 or newer, open PowerShell in the project folder, and
-run:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
-
-Once the server starts, open <http://127.0.0.1:8000/> in your browser. Press
-`Ctrl+C` in PowerShell to stop it.
+The live demo can be used in a browser without installation. 
 
 ## User Guide
 
-1. Open **Chart Review** and select a sample note, or paste a ficticious note.
+1. Open **Chart Review** and select a sample note, or paste a demo note.
 2. Review and confirm the diagnosis found in the note.
 3. Check the results and add the encounter to the audit sample.
 4. Open **Audit Findings** to generate and export a report. Use **Dashboard**
@@ -123,7 +112,7 @@ To deploy a copy on Render, connect the repository to a new web service and use:
 
 Deploy the service and open the URL Render provides. No database is required.
 
-## Known Issues and Limits
+## Known Issues
 
 - The checklists are samples, not official Medicare policies or coverage rules.
 - The app checks specific labeled fields and can miss information in other formats.
@@ -133,7 +122,7 @@ Deploy the service and open the URL Render provides. No database is required.
   not encrypted.
 - Use made-up information only; never enter real patient records.
 
-## Troubleshooting and Support
+## Troubleshooting / Support Information
 
 - **PowerShell blocks activation:** Use the direct `.\.venv\Scripts\python.exe`
   commands above; activation is not required.
@@ -145,10 +134,11 @@ Deploy the service and open the URL Render provides. No database is required.
 - **Work is missing:** Import a previously exported session file from
   **Corrective Plan**. Audit report exports cannot restore a session.
 
-## Ideas for Later
+## Build for Later
 
 - Add more sample checklists and note formats.
 - Improve accessibility and usability.
 - Explore secure accounts and storage if online saving becomes necessary.
 - Add expert-reviewed, up-to-date sources only if the project expands beyond
   samples.
+
