@@ -31,7 +31,7 @@ def encounter(identifier: str, note: str = NOTE) -> dict:
 
 def payload(rows: list[dict]) -> dict:
     return {
-        "auditor": "Synthetic auditor",
+        "auditor": "Example auditor",
         "period_start": "2026-07-01",
         "period_end": "2026-09-30",
         "encounters": rows,

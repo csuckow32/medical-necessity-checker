@@ -3,7 +3,7 @@
 ## Capstone Project
 
 The ComplyLoop Audit Tool is a capstone web app for practicing documentation
-review with synthetic provider notes and sample checklists. Its audit findings
+review with made-up provider notes and sample checklists. Its audit findings
 and corrective plans are simulations, not actual compliance or Medicare coverage
 determinations.
 
@@ -24,7 +24,7 @@ illustrative criteria.
 
 ## What It Can Do
 
-- Find supported diagnosis codes in a synthetic note.
+- Find supported diagnosis codes in a made-up note.
 - Check selected labeled fields against a sample checklist.
 - Combine sample encounters into an audit summary.
 - Track sample pass rates and items flagged for review.
@@ -67,7 +67,7 @@ Once the server starts, open <http://127.0.0.1:8000/> in your browser. Press
    to restore the audit and plan. An audit report contains excerpts and cannot
    restore a session.
 
-Use synthetic information only; never enter real patient records, including
+Use made-up information only; never enter real patient records, including
 de-identified records. Exported session files contain full notes and plan
 details without encryption or password protection. Store them securely.
 
@@ -131,7 +131,7 @@ Deploy the service and open the URL Render provides. No database is required.
   or make care or coverage decisions.
 - Refreshing or closing the tab clears unsaved work. Exported session files are
   not encrypted.
-- Use synthetic information only; never enter real patient records.
+- Use made-up information only; never enter real patient records.
 
 ## Troubleshooting and Support
 

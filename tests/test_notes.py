@@ -49,6 +49,7 @@ def test_confirmed_complete_note_passes_teaching_checklist() -> None:
     assert len(data["checklist"]) == 9
     assert all(item["status"] == "MET" for item in data["checklist"])
     assert any("not proof" in warning for warning in data["warnings"])
+    assert "Use made-up notes only. Do not enter real patient information, including de-identified records." in data["warnings"]
 
 
 def test_grade_two_does_not_pass_from_mentioning_grade_three_threshold() -> None:

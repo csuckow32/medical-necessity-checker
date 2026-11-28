@@ -9,7 +9,7 @@ client = TestClient(app)
 WORKSPACE = {
     "format": "synthetic-hbot-workspace-v1",
     "audit": {
-        "auditor": "Synthetic reviewer",
+        "auditor": "Example reviewer",
         "period_start": "2026-07-01",
         "period_end": "2026-09-30",
         "encounters": [{

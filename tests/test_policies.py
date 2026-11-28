@@ -105,7 +105,7 @@ def audit_rows() -> list[dict]:
 
 def audit_input() -> dict:
     return {
-        "auditor": "Synthetic reviewer", "period_start": "2026-07-01",
+        "auditor": "Example reviewer", "period_start": "2026-07-01",
         "period_end": "2026-09-30", "encounters": audit_rows(),
     }
 
@@ -163,7 +163,7 @@ def test_engine_accepts_a_third_policy_using_only_existing_data_operators(monkey
     import app.notes as notes
 
     raw = DEXA.model_dump()
-    raw.update(policy_id="SYNTHETIC-THIRD", procedure="DEMO-003")
+    raw.update(policy_id="EXAMPLE-THIRD", procedure="DEMO-003")
     raw["criteria"][1]["positive"] = "present"
     policy = NotePolicy.model_validate(raw)
     monkeypatch.setattr(notes, "NOTE_POLICIES", [*NOTE_POLICIES, policy])
@@ -175,7 +175,7 @@ def test_engine_accepts_a_third_policy_using_only_existing_data_operators(monkey
     )
     result = evaluate_note(request)
     assert result.overall_result == "PASS"
-    assert result.policy is not None and result.policy.policy_id == "SYNTHETIC-THIRD"
+    assert result.policy is not None and result.policy.policy_id == "EXAMPLE-THIRD"
 
 
 @pytest.mark.parametrize("mutation", ["duplicate-id", "invalid-regex", "missing-pattern", "missing-grade", "unknown-kind"])

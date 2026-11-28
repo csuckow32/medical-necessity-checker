@@ -111,7 +111,7 @@ DIAGNOSIS_LABELS = {
     item.code: item.label for policy in NOTE_POLICIES for item in policy.diagnoses
 }
 WARNINGS = [
-    "Use synthetic notes only. Do not enter real patient information, including de-identified records.",
+    "Use made-up notes only. Do not enter real patient information, including de-identified records.",
     "The app looks for codes or names in the note. It does not diagnose anyone. Check each code it finds.",
     "These checklists are examples only. They are not Medicare rules and do not decide coverage.",
     "The app can see a name in the signature field, but it does not check who signed the note. "

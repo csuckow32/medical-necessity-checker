@@ -23,7 +23,7 @@
         <p class="intro" id="page-description">Practice reviewing a note with a checklist.</p>
         <p class="notice"><strong>Educational simulation only.</strong> Audit criteria are illustrative and do not
           represent official Medicare coverage policies or clinical or billing guidance. Some examples use real
-          code labels. Use synthetic data only; do not enter real patient information, including de-identified records.</p>
+          code labels. Use made-up information only; do not enter real patient information, including de-identified records.</p>
       </header>
       <noscript><p class="notice">Enable JavaScript to navigate the tools. No notes are saved automatically.</p></noscript>
 
@@ -48,7 +48,7 @@
           </div>
           <span class="demo-tag">Example checklists</span>
         </div>
-        <p>Enter a synthetic clinical note. The app looks for supported diagnoses and checks labeled
+        <p>Enter a made-up clinical note. The app looks for supported diagnoses and checks labeled
           documentation fields against example criteria. It does not authenticate signatures.</p>
         <form id="note-form">
           <label for="note-procedure">Procedure code (CPT / HCPCS)</label>
@@ -58,8 +58,8 @@
           <label for="provider-note">Sample clinical note</label>
           <textarea id="provider-note" rows="13" maxlength="20000" required
             spellcheck="false" autocomplete="off"
-            placeholder="Paste a synthetic note. Never use real patient information."></textarea>
-          <p class="hint">Choose a sample below, or paste a synthetic note. Never use real patient information.
+            placeholder="Paste a made-up note. Never use real patient information."></textarea>
+          <p class="hint">Choose a sample below, or paste a made-up note. Never use real patient information.
             The app looks for specific labels in the note.</p>
           <label for="note-example">Select sample clinical record (optional)</label>
           <select id="note-example" disabled>
@@ -113,7 +113,7 @@
         <p>Add audited encounters from <a href="/provider-note-review" data-app-link>Chart Review</a>
           to generate a sample report, review <a href="/" data-app-link>results</a>,
           or update your <a href="/cap" data-app-link>corrective plan</a>.</p>
-        <p class="notice"><strong>Session storage notice:</strong> Use synthetic records only. Work stays in this
+        <p class="notice"><strong>Session storage notice:</strong> Use made-up records only. Work stays in this
           tab until you refresh or close it. Export the audit report to retain findings; it contains excerpts,
           not full submitted notes, and cannot restore your session.</p>
         <form id="audit-form" class="audit-controls">
@@ -210,7 +210,7 @@
             Overwrite the current audit sample and CAP with the imported file.</label>
           <button type="button" id="import-workspace">Validate &amp; restore session</button>
         </div>
-        <p class="notice"><strong>Data security notice:</strong> Exported session files contain full synthetic notes
+        <p class="notice"><strong>Data security notice:</strong> Exported session files contain full made-up notes
           and CAP details without encryption. Store files securely; never include real patient information.
           Audit reports contain excerpts and cannot restore your session.</p>
         <p id="workspace-message" role="status"></p>
